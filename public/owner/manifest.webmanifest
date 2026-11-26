@@ -1,0 +1,19 @@
+{
+  "id": "/owner/",
+  "name": "BEAST Owner Panel",
+  "short_name": "BEAST Owner",
+  "description": "Private BEAST administration application",
+  "start_url": "/owner/",
+  "scope": "/owner/",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#d5a72c",
+  "icons": [
+    {
+      "src": "/owner/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

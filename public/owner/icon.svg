@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="100" fill="#080808"/>
+<rect x="12" y="12" width="488" height="488" rx="90" fill="none" stroke="#e9b832" stroke-width="12"/>
+<path d="M145 150 L110 75 L205 115 L256 55 L307 115 L402 75 L367 150" fill="#e9b832" stroke="#fff0a5" stroke-width="9"/>
+<path d="M155 180 L125 130 L210 155 Q256 130 302 155 L387 130 L357 180 Q390 255 350 315 L310 345 L202 345 L162 315 Q122 255 155 180Z" fill="#111" stroke="#e9b832" stroke-width="10"/>
+<path d="M185 225 L235 240 M327 225 L277 240 M220 290 Q256 315 292 290" fill="none" stroke="#ffca35" stroke-width="14" stroke-linecap="round"/>
+<text x="256" y="410" font-size="68" font-weight="bold" text-anchor="middle" fill="white">BEAST</text>
+<text x="256" y="460" font-size="35" font-weight="bold" text-anchor="middle" fill="#e9b832">OWNER</text>
+</svg>

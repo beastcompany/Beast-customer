@@ -1,0 +1,19 @@
+{
+  "id": "/customer/",
+  "name": "BEAST Customer",
+  "short_name": "BEAST",
+  "description": "BEAST Money Transfer Customer App",
+  "start_url": "/customer/",
+  "scope": "/customer/",
+  "display": "standalone",
+  "background_color": "#06134d",
+  "theme_color": "#075de5",
+  "icons": [
+    {
+      "src": "/customer/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
