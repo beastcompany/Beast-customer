@@ -1,4 +1,4 @@
-const CACHE='beast-shell-v1';
+const CACHE='beast-shell-v2';
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
