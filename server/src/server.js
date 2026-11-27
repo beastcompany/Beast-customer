@@ -44,6 +44,11 @@ app.get('/api/health', async (req, res) => {
 app.use('/api/auth', authRouter);
 
 app.use('/shared', express.static(path.resolve(__dirname, '../../public/shared')));
+// BEAST_CUSTOMER_EXPLICIT_PAGE_V1
+app.get(['/customer', '/customer/'], (req, res) => {
+  res.sendFile(path.resolve(__dirname, '../../public/customer/index.html'));
+});
+
 app.use('/customer', express.static(path.resolve(__dirname, '../../public/customer')));
 app.use('/owner', express.static(path.resolve(__dirname, '../../public/owner')));
 
