@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06100d"><title>BEAST Money — Prototype</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06100d"><title>BEAST Money Transfer — Customer (Simulated Test Environment)</title>
 <style>
 :root{--bg:#050907;--panel:#0b1512;--panel2:#101c18;--line:#263630;--green:#00d995;--mint:#baffdf;--gold:#f5c85b;--muted:#9ab0a7;--red:#ff7979;--blue:#8dcaff;--text:#f3fff9;--shadow:0 14px 35px #0005}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#0a3023 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:85px}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:10;background:#06100df2;backdrop-filter:blur(14px);border-bottom:1px solid #1e4538;padding:10px 14px;display:flex;align-items:center;gap:12px}.hamb{width:43px;height:43px;border:1px solid var(--line);border-radius:13px;background:#0c2119;color:var(--green);font-size:25px}.brand{display:flex;align-items:center;gap:9px;flex:1}.mark{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#00db95,#07563b);color:#06130d;font-size:22px;font-weight:1000;box-shadow:0 0 20px #00d99525}.brand strong{display:block;letter-spacing:2px;font-size:20px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1px}.bell{border:1px solid var(--line);background:#101b17;color:var(--gold);border-radius:12px;padding:10px}.container{max-width:1050px;margin:auto;padding:15px}.page{display:none;animation:fade .2s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}h1{font-size:25px;margin:4px 0 4px}h2{font-size:20px;margin:0 0 7px}h3{font-size:16px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 16px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#10201a,#080e0c);border:1px solid var(--line);border-radius:22px;padding:17px;box-shadow:var(--shadow);min-width:0}.tile{min-height:150px;text-align:left;color:var(--text);transition:.15s;display:flex;flex-direction:column;justify-content:flex-start;gap:8px}.tile:active{transform:scale(.98)}.tile .ico{font-size:32px}.tile strong{font-size:18px}.tile small{color:var(--muted);font-size:13px}.t-green{background:linear-gradient(145deg,#08271a,#0b1511)}.t-blue{background:linear-gradient(145deg,#0c1e2c,#0b1214)}.t-red{background:linear-gradient(145deg,#2b1111,#10110f)}.section-label{margin:23px 0 12px;font-size:20px;font-weight:850}.balance-hero{background:linear-gradient(120deg,#073c2a,#0b2119 60%,#251f0c);border:1px solid #237655;border-radius:24px;padding:20px;margin-bottom:15px;position:relative;overflow:hidden}.balance-hero:after{content:'♌';position:absolute;right:8px;bottom:-30px;font-size:120px;color:#d8ffe70b}.eyebrow{color:#a9d8c5;font-size:12px}.big-balance{font-size:30px;font-weight:900;margin:5px 0 14px}.btn{border:0;border-radius:12px;background:linear-gradient(110deg,#00d995,#00a86f);color:#03150d;font-weight:900;padding:12px 15px}.btn.secondary{background:#13231d;border:1px solid #355247;color:#dcfff1}.btn.danger{background:#3a1818;border:1px solid #7c3434;color:#ffdede}.btn.gold{background:linear-gradient(110deg,#f5d16e,#c18b26);color:#211500}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:12px;color:#b9d5ca;font-weight:750}.field input,.field select,.field textarea,input.control,select.control,textarea.control{width:100%;background:#050c09;border:1px solid #2b473b;border-radius:12px;padding:12px;color:var(--text);outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus,.control:focus{border-color:var(--green);box-shadow:0 0 0 3px #00d99517}.field small,.hint{color:var(--muted);font-size:12px}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#08110e;border:1px solid var(--line);border-radius:15px;padding:13px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:18px;display:block;margin-top:5px}.divider{height:1px;background:#23372e;margin:15px 0}.notice{padding:11px 13px;border:1px solid #665128;background:#211b0c;border-radius:12px;color:#f8dfa1;font-size:12px;margin:12px 0}.ok{border-color:#1c6e50;background:#08271b;color:#baffdf}.bad{border-color:#823d3d;background:#2b1111;color:#ffc6c6}.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;gap:10px;padding:12px;background:#08110e;border:1px solid #24392f;border-radius:14px}.item .grow{flex:1;min-width:0}.item small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.amount{font-weight:900;white-space:nowrap}.positive{color:var(--green)}.negative{color:#ff9999}.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0;padding-bottom:3px}.tab{flex:1;min-width:max-content;border:1px solid #294438;border-radius:12px;padding:10px 12px;background:#0a1510;color:#b6cec3;font-weight:800}.tab.active{background:#063d2b;border-color:var(--green);color:#d7ffec}.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:12;display:grid;grid-template-columns:repeat(3,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#06100df5;border-top:1px solid #234739;backdrop-filter:blur(15px)}.bottomnav button{border:0;background:transparent;color:#91ada0;font-size:10px;padding:4px 1px;display:flex;align-items:center;flex-direction:column;gap:3px}.bottomnav button span{font-size:20px}.bottomnav button.active{color:var(--green)}.overlay{display:none;position:fixed;inset:0;z-index:30;background:#0009}.overlay.show{display:block}.drawer{width:min(330px,86vw);height:100%;background:#07110d;border-right:1px solid #1e6048;padding:17px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.drawer-head strong{font-size:20px;letter-spacing:1px;color:var(--green)}.drawer-user{padding:15px;background:linear-gradient(130deg,#0b3a29,#101c16);border-radius:15px;margin-bottom:15px}.menuitem{width:100%;display:flex;gap:13px;align-items:center;text-align:left;padding:12px;border:0;border-radius:11px;background:transparent;color:#dceee5;font-weight:700}.menuitem span{font-size:20px;width:27px}.menuitem:active,.menuitem:hover{background:#103326}.menuitem.logout{color:#ff9b9b}.hide{display:none!important}.pill{display:inline-block;border:1px solid #28654d;background:#0b2c20;color:#baffdf;border-radius:99px;padding:4px 9px;font-size:11px}.balance-source{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #23372e;gap:10px}.balance-source:last-child{border-bottom:0}.stepnum{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#0c422e;color:var(--green);font-weight:900}.security-radar{width:118px;height:118px;border-radius:50%;border:1px solid #00d99580;margin:12px auto;display:grid;place-items:center;background:repeating-radial-gradient(circle,#00d9950d 0 16px,transparent 17px 29px);box-shadow:0 0 25px #00d99518;position:relative}.security-radar:after{content:'';position:absolute;width:50%;height:1px;background:var(--green);left:50%;top:50%;transform-origin:left;animation:scan 3s linear infinite}@keyframes scan{to{transform:rotate(360deg)}}.footer-note{text-align:center;color:#658278;font-size:11px;padding:22px 5px}.smallbtn{padding:7px 10px;font-size:12px}.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#b5d3c5}.checkline input{margin-top:3px;accent-color:var(--green)}
 #entry{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 80% 0,#0d3b29,transparent 45%),#050907;overflow:auto;display:flex;align-items:center;justify-content:center;padding:16px}#entry .entrybox{width:min(550px,100%);border:1px solid #27664a;border-radius:25px;background:#08130e;padding:22px;box-shadow:0 25px 90px #000b}.entrybrand{text-align:center;margin-bottom:15px}.entrybrand .mark{margin:0 auto 7px;width:58px;height:58px;font-size:31px}.entrybrand h1{letter-spacing:4px;font-size:29px}.entrybrand p{color:var(--muted);font-size:11px;letter-spacing:1.2px;margin:0}.entry-step{display:none}.entry-step.active{display:block}.namecard{border:1px solid #3e624d;background:linear-gradient(135deg,#10271b,#111c15);border-radius:15px;padding:13px;margin:10px 0}.namecard strong{display:block;color:var(--gold);font-size:11px;letter-spacing:1px}.namecard div{font-size:19px;font-weight:850;margin-top:4px}.namecard input{margin-top:8px}.legal{font-size:11px;color:var(--muted);line-height:1.6}.center{text-align:center}
@@ -51,35 +51,45 @@ details.notice summary{cursor:pointer}
 .tech-detail{margin-top:14px;border:1px solid #2c674b;border-radius:18px;padding:16px;background:linear-gradient(145deg,#0d281c,#08120d)}
 .tech-detail h2{margin:4px 0 8px}.tech-detail p{font-size:12px;line-height:1.55;color:#bdd5c8}
 .tech-status{display:inline-block;padding:4px 8px;border-radius:99px;border:1px solid #896d2b;color:#f1cf77;font-size:10px}
+.sim-strip{background:linear-gradient(90deg,#251d09,#18241c);border:1px solid #8a6c28;color:#f9dfa0;border-radius:14px;padding:9px 13px;font-size:12px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.sim-badge{display:inline-block;border:1px solid #8a6c28;background:#241c09;color:#f5c85b;border-radius:99px;padding:2px 8px;font-size:10px;font-weight:850;letter-spacing:.4px}
+.proto-badge{display:inline-block;border:1px solid #355247;background:#101b17;color:#9ab0a7;border-radius:99px;padding:2px 8px;font-size:10px;font-weight:800}
+.modal-overlay{display:none;position:fixed;inset:0;z-index:55;background:#000b;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.modal-overlay.show{display:flex}
+.modal-card{width:min(490px,100%);max-height:90vh;overflow:auto;background:#08130e;border:1px solid #2c6d4e;border-radius:22px;padding:20px;box-shadow:0 24px 80px #000c}
+.receipt-box{border:1px dashed #2e7e59;background:#06120c;border-radius:16px;padding:14px;margin:10px 0}
+.item.click{cursor:pointer;transition:.12s}.item.click:hover{border-color:#2c7a56;background:#0b1914}
 </style><link rel="manifest" href="/customer/manifest.webmanifest">
 <meta name="theme-color" content="#075de5">
 </head><body>
-<header class="topbar"><button class="hamb" id="openMenu" aria-label="Open menu">☰</button><div class="brand"><div class="mark">B</div><div><strong>BEAST</strong><small>MONEY TRANSFER · KENYA PROTOTYPE</small></div></div><button class="bell" data-page="notifications" aria-label="Notifications">🔔 <b id="noticeCount">1</b></button></header>
+<header class="topbar"><button class="hamb" id="openMenu" aria-label="Open menu">☰</button><div class="brand"><div class="mark">B</div><div><strong>BEAST</strong><small>MONEY TRANSFER · SIMULATED TEST FUNDS</small></div></div><button class="bell" data-page="notifications" aria-label="Notifications">🔔 <b id="noticeCount">1</b></button></header>
 <main class="container">
-<section id="home" class="page active"><div class="balance-hero"><div class="eyebrow">WELCOME BACK · BEAST WALLET</div><button class="pill" id="homeCountry" data-page="settings" aria-label="Country and currency settings" style="margin:7px 0 2px;cursor:pointer">🇰🇪 Kenya · KES</button><div style="font-size:20px;font-weight:850" id="helloName">KRISH KRISHNA</div><div class="big-balance" id="homeBalance">KES 7,564.00</div><div class="hint" id="homeSavings"></div><div class="hint" id="homeUsd"></div><div class="actions"><button class="btn" data-page="send">↗ Send money</button><button class="btn secondary" data-page="receive">＋ Receive</button><button class="btn secondary" data-page="balance">◎ Account balance</button><button class="btn secondary" data-page="usd">💵 USD savings</button></div></div>
-<div class="grid homegrid"><button class="card tile t-green" data-page="balance"><span class="ico">💰</span><strong>Account Balance</strong><small>Check access</small></button><button class="card tile t-blue" data-page="statements"><span class="ico">📊</span><strong>Statements</strong><small>Mini summary</small></button><button class="card tile" data-page="bulk"><span class="ico">📥</span><strong>Bulk Send</strong><small>Many at once</small></button></div><div class="section-label">Quick actions</div><div class="grid homegrid"><button class="card tile t-green" data-page="send"><span class="ico">📤</span><strong>Send</strong><small>Phone / BEAST ID</small></button><button class="card tile" data-page="bulk"><span class="ico">📥</span><strong>Bulk Send</strong><small>Many recipients</small></button><button class="card tile t-blue" data-page="receive"><span class="ico">🤝</span><strong>Receive</strong><small>Buyer authorization</small></button><button class="card tile" data-page="withdraw"><span class="ico">🏧</span><strong>Withdraw</strong><small>Agent cash-out</small></button><button class="card tile t-green" data-page="lipana"><span class="ico">🛒</span><strong>Lipa Na</strong><small>Pay a business</small></button><button class="card tile t-blue" data-page="history"><span class="ico">🧾</span><strong>History</strong><small>Transactions</small></button><button class="card tile t-blue" data-page="statements"><span class="ico">📊</span><strong>Statements</strong><small>Mini summary</small></button><button class="card tile" data-page="profile"><span class="ico">👤</span><strong>Profile</strong><small>BEAST identity</small></button><button class="card tile t-red" data-page="security"><span class="ico">🛡️</span><strong>Security</strong><small>Security events</small></button><button class="card tile t-blue" data-page="settings"><span class="ico">⚙️</span><strong>Settings</strong><small>App controls</small></button><button class="card tile t-blue" data-page="travel"><span class="ico">✈️</span><strong>Travel</strong><small>Explore trips, stays and transport</small></button><button class="card tile t-green" data-page="savings"><span class="ico">🐾</span><strong>Savings</strong><small>20% back on BEAST→BEAST</small></button><button class="card tile t-blue" data-page="card"><span class="ico">💳</span><strong>BEAST Card</strong><small>Buy your card</small></button></div><div class="footer-note">BEAST · Fast • Secure • Global · Interactive prototype</div></section>
-<section id="balance" class="page"><h1>ACCOUNT BALANCE</h1><p class="sub">Balance access · Verify your registered identity.</p><div class="card"><div class="field"><label>ID number</label><input id="balId" inputmode="numeric" placeholder="Registered national ID"></div><div class="field"><label>Full name</label><input id="balName" placeholder="Registered full name"></div><div class="field"><label>PIN</label><input id="balPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN"></div><button class="btn" id="checkBalance">CHECK BALANCE</button><div id="balanceResult" class="hide"><div class="divider"></div><div class="notice ok">Identity check passed for this local demo. Provider balances are simulated, not fetched from live accounts.</div><h3>Linked accounts & balances</h3><div id="balanceSources"></div></div></div></section>
-<section id="statements" class="page"><h1>STATEMENTS</h1><p class="sub">Mini statements · Last 30 days summary and recent activity.</p><div class="stats"><div class="stat"><small>Transactions (30d)</small><strong id="txCount">2</strong></div><div class="stat"><small>Money in</small><strong id="stIn">KES 0.00</strong></div><div class="stat"><small>Money out</small><strong id="stOut">KES 0.00</strong></div><div class="stat"><small>Net</small><strong id="stNet" class="negative">KES 0.00</strong></div><div class="stat"><small>Total fees paid</small><strong id="stFees">KES 0.00</strong></div><div class="stat"><small>Providers' share</small><strong id="stProv">KES 0.00</strong></div><div class="stat"><small>BEAST share</small><strong id="stBeast">KES 0.00</strong></div><div class="stat"><small>Saved for you</small><strong id="stSaved">KES 0.00</strong></div></div><div class="section-label">Recent activity</div><div id="statementActivity" class="list"></div></section>
-<section id="usd" class="page"><h1>USD SAVINGS</h1><p class="sub">Keep some of your money in US dollars next to your local wallet. Converting always uses your BEAST Wallet.</p>
+<div class="sim-strip" id="globalSimBanner"><span>🧪 <b>SIMULATED TEST FUNDS ONLY — NOT REAL MONEY</b> · Controlled Phase 2 test environment</span><span class="sim-badge">TEST LEDGER ACTIVE</span></div>
+<div id="emergencyPauseBanner" class="notice bad hide"></div>
+<section id="home" class="page active"><div class="balance-hero"><div class="actions" style="justify-content:space-between;align-items:center"><div class="eyebrow">WELCOME BACK · SIMULATED BEAST WALLET</div><span class="pill" id="homeWalletStatus">ACTIVE</span></div><div class="actions" style="align-items:center;margin:7px 0 2px"><button class="pill" id="homeCountry" data-page="settings" aria-label="Country and currency settings" style="cursor:pointer">🇰🇪 Kenya · KES</button><span class="pill" id="homeBeastIdPill">BEAST-------</span><span class="sim-badge">SIMULATED TEST FUNDS</span></div><div style="font-size:20px;font-weight:850" id="helloName">—</div><div class="big-balance" id="homeBalance">KES 0.00</div><div class="hint" id="homeSavings"></div><div class="hint" id="homeUsd"></div><div class="actions" style="margin-top:8px"><button class="btn" data-page="send">↗ Send money</button><button class="btn secondary" data-page="history">🧾 History</button><button class="btn secondary" data-page="balance">◎ Account balance</button><button class="btn secondary" id="homeRefreshBtn" type="button">↻ Refresh</button></div></div>
+<div class="grid homegrid"><button class="card tile t-green" data-page="balance"><span class="ico">💰</span><strong>Account Balance</strong><small>Check access</small></button><button class="card tile t-blue" data-page="statements"><span class="ico">📊</span><strong>Statements</strong><small>Mini summary</small></button><button class="card tile" data-page="bulk"><span class="ico">📥</span><strong>Bulk Send</strong><small>Many at once</small></button></div><div class="section-label">Quick actions</div><div class="grid homegrid"><button class="card tile t-green" data-page="send"><span class="ico">📤</span><strong>Send</strong><small>Phone / BEAST ID</small></button><button class="card tile" data-page="bulk"><span class="ico">📥</span><strong>Bulk Send</strong><small>Many recipients</small></button><button class="card tile t-blue" data-page="receive"><span class="ico">🤝</span><strong>Receive</strong><small>Buyer authorization</small></button><button class="card tile" data-page="withdraw"><span class="ico">🏧</span><strong>Withdraw</strong><small>Agent cash-out</small></button><button class="card tile t-green" data-page="lipana"><span class="ico">🛒</span><strong>Lipa Na</strong><small>Pay a business</small></button><button class="card tile t-blue" data-page="history"><span class="ico">🧾</span><strong>History</strong><small>Transactions</small></button><button class="card tile t-blue" data-page="statements"><span class="ico">📊</span><strong>Statements</strong><small>Mini summary</small></button><button class="card tile" data-page="profile"><span class="ico">👤</span><strong>Profile</strong><small>BEAST identity</small></button><button class="card tile t-red" data-page="security"><span class="ico">🛡️</span><strong>Security</strong><small>Security events</small></button><button class="card tile t-blue" data-page="settings"><span class="ico">⚙️</span><strong>Settings</strong><small>App controls</small></button><button class="card tile t-blue" data-page="travel"><span class="ico">✈️</span><strong>Travel</strong><small>Explore trips, stays and transport</small></button><button class="card tile t-green" data-page="savings"><span class="ico">🐾</span><strong>Savings</strong><small>20% back on BEAST→BEAST</small></button><button class="card tile t-blue" data-page="card"><span class="ico">💳</span><strong>BEAST Card</strong><small>Buy your card</small></button></div><div class="section-label">Recent simulated activity</div><div id="homeRecentList" class="list"><div class="notice">Loading wallet activity...</div></div><div class="footer-note">BEAST · Fast • Secure • Global · Simulated Test Environment (Phase 2)</div></section>
+<section id="balance" class="page"><h1>ACCOUNT BALANCE</h1><p class="sub">Balance access · Verify your transaction PIN to load your live database simulated wallet balance.</p><div class="notice">🧪 Balances shown here are <b>simulated test funds only</b> — not real money.</div><div class="card"><div class="field"><label>Full name</label><input id="balName" placeholder="Registered full name (optional)"></div><div class="field"><label>Transaction PIN (4–6 digits)</label><input id="balPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Enter your transaction PIN"></div><button class="btn" id="checkBalance">CHECK BALANCE</button><div id="balanceResult" class="hide"><div class="divider"></div><div class="notice ok">Transaction PIN verified against the backend. Showing your database wallet balances.</div><h3>Database wallets</h3><div id="balanceSources"></div></div></div></section>
+<section id="statements" class="page"><h1>STATEMENTS</h1><p class="sub">Mini statements · Live database summary of your simulated test transfers &amp; fundings (0.00 test fee in Phase 2).</p><div class="actions" style="margin-bottom:10px"><button class="btn secondary smallbtn" id="refreshStatements" type="button">↻ Refresh from database</button><span class="sim-badge">SIMULATED TEST FUNDS</span></div><div class="stats"><div class="stat"><small>Transactions (30d)</small><strong id="txCount">0</strong></div><div class="stat"><small>Money in</small><strong id="stIn">KES 0.00</strong></div><div class="stat"><small>Money out</small><strong id="stOut">KES 0.00</strong></div><div class="stat"><small>Net</small><strong id="stNet" class="positive">KES 0.00</strong></div><div class="stat"><small>Total fees paid</small><strong id="stFees">KES 0.00</strong></div><div class="stat"><small>Providers' share</small><strong id="stProv">KES 0.00</strong></div><div class="stat"><small>BEAST share</small><strong id="stBeast">KES 0.00</strong></div><div class="stat"><small>Saved for you</small><strong id="stSaved">KES 0.00</strong></div></div><div class="section-label">Recent activity</div><div id="statementActivity" class="list"></div></section>
+<section id="usd" class="page"><h1>USD SAVINGS <span class="proto-badge">PROTOTYPE / NOT CONNECTED (PHASE 4)</span></h1><p class="sub">Keep some of your money in US dollars next to your local wallet. Converting always uses your BEAST Wallet.</p>
 <div class="card"><div class="eyebrow">USD SAVINGS</div><div class="big-balance" id="usdBal">$0.00</div><div class="hint" id="usdRate"></div><div class="hint">Local wallet: <b id="usdLocal"></b></div></div>
 <div class="card"><div class="field"><label>What do you want to do?</label><select id="usdDir" class="control"><option value="buy">Buy USD with my wallet money</option><option value="sell">Sell USD back to my wallet</option></select></div>
 <div class="field"><label>Amount (<span class="usdCur">KES</span> to spend, or USD to sell)</label><input id="usdAmt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
 <div class="notice" id="usdPrev">Enter an amount to see the fee and what you get.</div>
-<div class="field"><label>PIN</label><input id="usdPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Enter your 4-digit PIN"></div>
+<div class="field"><label>PIN</label><input id="usdPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Enter your 4–6 digit PIN"></div>
 <button class="btn" id="usdGo">Convert</button></div>
-<div class="notice">Demo only. Real dollar accounts and conversion need the right licence or a partner bank, and a live exchange rate. The fee here is 1% each way.</div></section>
-<section id="bulk" class="page"><h1>BULK SEND</h1><p class="sub">Send to many at once. Paste phone,amount lines. One PIN authorizes the batch.</p><details class="notice ok"><summary><b>How fees are shared</b></summary><div class="sm" style="margin-top:6px">• Through the BEAST app without BEAST Wallet: BEAST 40%, provider 60%.<br>• BEAST Wallet on one side: BEAST 60%, the other provider 40%.<br>• BEAST Wallet to BEAST Wallet: same fee as Safaricom, but 20% comes back to you as savings (withdraw once a month). BEAST keeps 80%.<br>Tariffs here are demo placeholders. Every recipient in Bulk Send has its own fee.</div></details><div class="card"><div class="field"><label>Recipients — one per line as phone,amount (max 500)</label><textarea id="bulkText" rows="7" placeholder="0712345678,500&#10;+254712345678,250&#10;BEAST-017335,100"></textarea><small>Accepted: 07… / 01… / +254… / account number / BEAST- followed by digits. Recipient names are preview examples only.</small></div><div class="actions"><button class="btn secondary" id="addBulkLine">＋ Add line</button><button class="btn secondary" id="parseBulk">PARSE LIST</button><button class="btn secondary" id="clearBulk">CLEAR</button></div><div id="bulkPreview" class="list" style="margin-top:12px"></div><div class="field"><label>Recipients receive in (BEAST IDs always go to BEAST Wallet)</label><select id="bulkDest" class="control"></select></div><div class="field"><label>Source</label><select id="bulkSource" class="control"></select></div><div class="stat"><small>Fee estimate (each recipient has its own fee)</small><strong id="bulkFee">KES 0.00</strong><small id="bulkTotal">0 recipients · KES 0.00 total</small><div id="bulkSplit"></div></div><div class="field"><label>PIN</label><input id="bulkPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter your PIN"></div><button class="btn" id="sendBulk">SEND BATCH & AUTHORIZE</button><div class="notice">The batch stops automatically if the available demo balance runs out. No real money is moved.</div></div></section>
-<section id="send" class="page"><h1>SEND MONEY</h1><p class="sub">Recipient, amount, source and authorization stay together.</p><details class="notice ok"><summary><b>How fees are shared</b></summary><div class="sm" style="margin-top:6px">• Through the BEAST app without BEAST Wallet: BEAST 40%, provider 60%.<br>• BEAST Wallet on one side: BEAST 60%, the other provider 40%.<br>• BEAST Wallet to BEAST Wallet: same fee as Safaricom, but 20% comes back to you as savings (withdraw once a month). BEAST keeps 80%.<br>Tariffs here are demo placeholders. Every recipient in Bulk Send has its own fee.</div></details><div class="card"><div class="field"><label>Recipient phone / BEAST ID</label><input id="recipient" placeholder="07… / 01… / +254… / BEAST-" autocomplete="off"></div><button class="btn secondary" id="verifyRecipient">VERIFY RECIPIENT</button><div id="recipientCard" class="namecard hide"><strong>VERIFIED RECIPIENT · DEMO</strong><div id="recipientName">Demo recipient</div><small id="recipientId" class="hint"></small></div><div class="field"><label>Amount (<span class="cur">KES</span>)</label><input id="sendAmount" type="number" min="1" step="1" placeholder="100"></div><div class="field"><label>Source</label><select id="sendSource" class="control"></select></div><div class="field"><label>Recipient receives in</label><select id="sendDest" class="control"></select><small id="sendDestHint"></small></div><div class="stat"><small>Cost preview</small><div class="balance-source"><span>Amount</span><b id="sendCostAmount">KES 0.00</b></div><div class="balance-source"><span>Fee</span><b id="sendFee">KES 0.00</b></div><div class="balance-source"><span>Total deducted</span><b id="sendTotal">KES 0.00</b></div><div id="sendSplit"></div></div><div class="field"><label>PIN</label><input id="sendPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN to authorize"></div><button class="btn" id="sendAuthorize">SEND & AUTHORIZE</button></div></section>
-<section id="receive" class="page"><h1>RECEIVE</h1><p class="sub">Choose buyer payment, account transfer, or agent deposit.</p><div class="tabs"><button class="tab active" data-receivetab="buyer">Buyer payment</button><button class="tab" data-receivetab="transfer">Deposit / withdraw</button><button class="tab" data-receivetab="agent">Agent deposit</button></div>
-<div id="receive-buyer" class="receive-panel"><div class="tabs"><button class="tab active" data-buyertab="login">1 · Login</button><button class="tab" data-buyertab="account">2 · Account</button><button class="tab" data-buyertab="pay">3 · Confirm payment</button></div><div id="buyer-login" class="card"><h2>Buyer login</h2><p class="sub">The buyer signs in with their own BEAST details. Their balance is never shown on this screen.</p><div class="field"><label>Name</label><input id="buyerName" placeholder="Buyer's full name"></div><div class="field"><label>Buyer phone</label><input id="buyerPhone" placeholder="07… or +254…"></div><div class="field"><label>Buyer National ID</label><input id="buyerId" placeholder="National ID"></div><div class="row"><div class="field"><label>Password</label><input id="buyerPassword" type="password" placeholder="Buyer password"></div><div class="field"><label>PIN</label><input id="buyerPin" type="password" inputmode="numeric" maxlength="6" placeholder="Buyer PIN"></div></div><button class="btn" id="buyerLogin">LOGIN & CONTINUE</button></div><div id="buyer-account" class="card hide"><h2>Choose payment account</h2><p>Signed in as <b id="buyerSignedName">—</b></p><div id="buyerAccounts" class="list"></div><button class="btn" id="buyerAccountContinue" disabled>CONTINUE</button></div><div id="buyer-pay" class="card hide"><h2>Pay & authorize</h2><div class="namecard"><strong>PAYING TO</strong><div id="payToName">KRISH KRISHNA</div><small id="payToMeta">BEAST-017335 • +254712345678</small></div><div class="field"><label>Where to send</label><select class="control" id="payTo"><option>BEAST Wallet</option><option>Pochi la Biashara</option><option>Till</option><option>PayBill</option><option>Bank Account</option><option>Card</option></select><small>Money will land in the seller's selected receiving method.</small></div><div class="field"><label>From account</label><input id="buyerChosenAccount" readonly class="control" value="Choose an account first"></div><div class="field"><label>Amount (<span class="cur">KES</span>)</label><input id="buyerPayAmount" type="number" min="1" placeholder="Enter amount"></div><div class="stat"><small>Cost preview</small><strong id="buyerPayCost">Enter an amount to calculate the buyer cost.</strong><div id="buyerSplit"></div></div><div class="field"><label>Buyer PIN</label><input id="buyerPayPin" type="password" inputmode="numeric" maxlength="6" placeholder="Re-enter buyer PIN"></div><button class="btn" id="buyerPayAuthorize">PAY & AUTHORIZE</button></div></div>
+<div class="notice">Prototype module. Real dollar accounts and currency conversion require Phase 4 ledger integration and live FX feeds.</div></section>
+<section id="bulk" class="page"><h1>BULK SEND <span class="proto-badge">PROTOTYPE / NOT CONNECTED (PHASE 4)</span></h1><p class="sub">Send to many at once. Paste phone,amount lines. One PIN authorizes the batch.</p><details class="notice ok"><summary><b>How fees are shared</b></summary><div class="sm" style="margin-top:6px">• Through the BEAST app without BEAST Wallet: BEAST 40%, provider 60%.<br>• BEAST Wallet on one side: BEAST 60%, the other provider 40%.<br>• BEAST Wallet to BEAST Wallet: same fee as Safaricom, but 20% comes back to you as savings (withdraw once a month). BEAST keeps 80%.<br>Tariffs here are demo placeholders. Every recipient in Bulk Send has its own fee.</div></details><div class="card"><div class="field"><label>Recipients — one per line as phone,amount (max 500)</label><textarea id="bulkText" rows="7" placeholder="0712345678,500&#10;+254712345678,250&#10;BEAST-000001,100"></textarea><small>Accepted: 07… / 01… / +254… / account number / BEAST- followed by digits. Recipient names are preview examples only.</small></div><div class="actions"><button class="btn secondary" id="addBulkLine">＋ Add line</button><button class="btn secondary" id="parseBulk">PARSE LIST</button><button class="btn secondary" id="clearBulk">CLEAR</button></div><div id="bulkPreview" class="list" style="margin-top:12px"></div><div class="field"><label>Recipients receive in (BEAST IDs always go to BEAST Wallet)</label><select id="bulkDest" class="control"></select></div><div class="field"><label>Source</label><select id="bulkSource" class="control"></select></div><div class="stat"><small>Fee estimate (each recipient has its own fee)</small><strong id="bulkFee">KES 0.00</strong><small id="bulkTotal">0 recipients · KES 0.00 total</small><div id="bulkSplit"></div></div><div class="field"><label>PIN</label><input id="bulkPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter your PIN"></div><button class="btn" id="sendBulk">SEND BATCH & AUTHORIZE</button><div class="notice">Prototype interface. Real bulk transfers require Phase 4 ledger &amp; payment-rail integration.</div></div></section>
+<section id="send" class="page"><h1>SEND MONEY</h1><p class="sub">Real backend-verified BEAST Wallet → BEAST Wallet simulated P2P transfers in the same currency.</p><div class="notice">🧪 <b>SIMULATED TEST FUNDS ONLY — NOT REAL MONEY.</b> Phase 2 test P2P transfers carry a <b>0.00</b> test fee. External mobile-money/bank/card payout rails remain <b>Prototype / Not Connected (Phase 4)</b>.</div><div id="sendPauseAlert" class="notice bad hide"></div><div class="card"><div class="field"><label for="recipient">Recipient phone / BEAST ID</label><input id="recipient" placeholder="BEAST-000002 or registered phone number" autocomplete="off"></div><button class="btn secondary" id="verifyRecipient" type="button">VERIFY RECIPIENT (LIVE LOOKUP)</button><div id="recipientCard" class="namecard hide"><strong>VERIFIED BEAST RECIPIENT</strong><div id="recipientName">—</div><small id="recipientId" class="hint"></small></div><div class="field"><label for="sendAmount">Amount (<span class="cur">KES</span>)</label><input id="sendAmount" type="text" inputmode="decimal" placeholder="100" autocomplete="off"><small id="sendAmtHint" class="hint">Same-currency simulated transfer.</small></div><div class="field"><label for="sendSource">Source</label><select id="sendSource" class="control"></select></div><div class="field"><label for="sendDest">Recipient receives in</label><select id="sendDest" class="control"></select><small id="sendDestHint"></small></div><div class="field"><label for="sendNote">Note (optional, max 140 characters)</label><input id="sendNote" type="text" maxlength="140" placeholder="e.g. Lunch split (test funds)" autocomplete="off"></div><div class="stat"><small>Transfer summary (Phase 2 Simulated P2P)</small><div class="balance-source"><span>Amount</span><b id="sendCostAmount">KES 0.00</b></div><div class="balance-source"><span>Phase 2 test fee</span><b id="sendFee">KES 0.00</b></div><div class="balance-source"><span>Total debited from wallet</span><b id="sendTotal">KES 0.00</b></div><div id="sendSplit"></div></div><div class="field"><label for="sendPin">Transaction PIN (4–6 digits)</label><input id="sendPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Enter PIN to authorize"></div><div id="sendError" class="notice bad hide"></div><button class="btn" id="sendAuthorize" type="button">REVIEW &amp; SEND SIMULATED FUNDS</button></div></section>
+<section id="receive" class="page"><h1>RECEIVE <span class="proto-badge">PROTOTYPE / NOT CONNECTED (PHASE 4)</span></h1><p class="sub">Choose buyer payment, account transfer, or agent deposit.</p><div class="tabs"><button class="tab active" data-receivetab="buyer">Buyer payment</button><button class="tab" data-receivetab="transfer">Deposit / withdraw</button><button class="tab" data-receivetab="agent">Agent deposit</button></div>
+<div id="receive-buyer" class="receive-panel"><div class="tabs"><button class="tab active" data-buyertab="login">1 · Login</button><button class="tab" data-buyertab="account">2 · Account</button><button class="tab" data-buyertab="pay">3 · Confirm payment</button></div><div id="buyer-login" class="card"><h2>Buyer login</h2><p class="sub">Prototype buyer flow. Live buyer authorization will connect in Phase 4.</p><div class="field"><label>Name</label><input id="buyerName" placeholder="Buyer's full name"></div><div class="field"><label>Buyer phone</label><input id="buyerPhone" placeholder="07… or +254…"></div><div class="field"><label>Buyer National ID</label><input id="buyerId" placeholder="National ID"></div><div class="row"><div class="field"><label>Password</label><input id="buyerPassword" type="password" placeholder="Buyer password"></div><div class="field"><label>PIN</label><input id="buyerPin" type="password" inputmode="numeric" maxlength="6" placeholder="Buyer PIN"></div></div><button class="btn" id="buyerLogin">LOGIN & CONTINUE</button></div><div id="buyer-account" class="card hide"><h2>Choose payment account</h2><p>Signed in as <b id="buyerSignedName">—</b></p><div id="buyerAccounts" class="list"></div><button class="btn" id="buyerAccountContinue" disabled>CONTINUE</button></div><div id="buyer-pay" class="card hide"><h2>Pay & authorize</h2><div class="namecard"><strong>PAYING TO</strong><div id="payToName">—</div><small id="payToMeta">—</small></div><div class="field"><label>Where to send</label><select class="control" id="payTo"><option>BEAST Wallet</option><option>Pochi la Biashara</option><option>Till</option><option>PayBill</option><option>Bank Account</option><option>Card</option></select><small>Money will land in the seller's selected receiving method.</small></div><div class="field"><label>From account</label><input id="buyerChosenAccount" readonly class="control" value="Choose an account first"></div><div class="field"><label>Amount (<span class="cur">KES</span>)</label><input id="buyerPayAmount" type="number" min="1" placeholder="Enter amount"></div><div class="stat"><small>Cost preview</small><strong id="buyerPayCost">Enter an amount to calculate the buyer cost.</strong><div id="buyerSplit"></div></div><div class="field"><label>Buyer PIN</label><input id="buyerPayPin" type="password" inputmode="numeric" maxlength="6" placeholder="Re-enter buyer PIN"></div><button class="btn" id="buyerPayAuthorize">PAY & AUTHORIZE</button></div></div>
 <div id="receive-transfer" class="card receive-panel hide"><h2>Move money between accounts</h2><p class="sub">Choose a simulated source and destination. Provider integrations are not connected.</p><div class="field"><label>From</label><select id="transferFrom" class="control"><option>M-PESA</option><option>Airtel Money</option><option>T-Kash</option><option>Bank</option><option>Card</option><option>BEAST Wallet</option><option>Lipa Na</option></select></div><div class="field"><label>To</label><select id="transferTo" class="control"><option>BEAST Wallet</option><option>M-PESA</option><option>Airtel Money</option><option>T-Kash</option><option>Bank</option><option>Card</option><option>Lipa Na</option></select></div><div class="field"><label>Amount (<span class="cur">KES</span>)</label><input id="transferAmount" type="number" min="1" placeholder="100"></div><button class="btn" id="transferGo">CONTINUE TRANSFER</button><div id="transferMessage"></div></div>
 <div id="receive-agent" class="card receive-panel hide"><h2>AGENT DEPOSIT</h2><p class="sub">Deposit through agent · Demo flow only.</p><div class="field"><label>Registered agent number or agent code</label><input id="agentNumber" placeholder="0712345678 or AGENT-001"></div><div class="field"><label>Customer phone number</label><input id="agentCustomerPhone" placeholder="0712345678 or +254712345678"></div><div class="field"><label>Customer National ID</label><input id="agentCustomerId" placeholder="Customer National ID"></div><button class="btn secondary" id="verifyAgentCustomer">VERIFY AGENT & CUSTOMER</button><div class="field"><label>Amount (<span class="cur">KES</span>)</label><input id="agentAmount" type="number" min="1" placeholder="500"></div><button class="btn" id="agentAuthorize">AUTHORIZE AGENT DEPOSIT</button><div id="agentMessage"></div></div></section>
-<section id="withdraw" class="page"><h1>WITHDRAW</h1><p class="sub">Agent withdrawal · Verify the agent before authorization.</p><div class="card"><div class="field"><label>Agent ID or code</label><input id="withdrawAgent" placeholder="AGENT-001 or 0712345678"></div><div class="field"><label>Store / agent reference</label><input id="withdrawStore" placeholder="Optional store number"></div><button class="btn secondary" id="verifyWithdrawAgent">VERIFY AGENT</button><div id="withdrawAgentStatus" class="hint"></div><div class="field"><label>Source</label><select id="withdrawSource" class="control"><option>M-PESA</option><option>Bank</option><option>BEAST Wallet</option><option>T-Kash</option><option>Airtel Money</option></select></div><div class="field"><label>Amount (<span class="cur">KES</span>)</label><input id="withdrawAmount" type="number" min="1" placeholder="500"></div><div class="stat"><small>Cost preview</small><div class="balance-source"><span>Amount</span><b id="withdrawCost">KES 0.00</b></div><div class="balance-source"><span>Fee</span><b id="withdrawFee">KES 0.00</b></div><div id="withdrawSplit"></div></div><div class="field"><label>PIN</label><input id="withdrawPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN"></div><button class="btn" id="withdrawAuthorize">WITHDRAW & AUTHORIZE</button></div></section>
-<section id="lipana" class="page"><h1>LIPA NA</h1><p class="sub">Pay a business · Verify destination before payment.</p><div class="card"><div class="field"><label>Payment method</label><select id="lipaMethod" class="control"><option>M-PESA</option><option>Bank</option><option>Card</option><option>BEAST Wallet</option><option>T-Kash</option><option>Airtel Money</option></select></div><div class="field"><label>Payment type</label><select id="lipaType" class="control"><option value="pochi">Pochi la Biashara</option><option value="till">Buy Goods / Till</option><option value="bill">PayBill</option><option value="account">Account / Other</option><option value="beast">BEAST ID</option></select></div><div id="lipaDestinationFields"><div class="field"><label>Business phone / BEAST number</label><input id="lipaDestination" placeholder="Phone number or BEAST ID"></div></div><div class="field"><label>Amount (<span class="cur">KES</span>)</label><input id="lipaAmount" type="number" min="1" placeholder="100"></div><button class="btn secondary" id="verifyLipa">VERIFY DESTINATION</button><div id="lipaVerified" class="namecard hide"><strong>DESTINATION · DEMO</strong><div id="lipaBusinessName">Demo business</div></div><div class="stat"><small>Cost preview</small><div class="balance-source"><span>Amount</span><b id="lipaCost">KES 0.00</b></div><div class="balance-source"><span>Fee</span><b id="lipaFee">KES 0.00</b></div><div class="balance-source"><span>Total</span><b id="lipaTotal">KES 0.00</b></div><div id="lipaSplit"></div></div><div class="field"><label>PIN</label><input id="lipaPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN"></div><button class="btn" id="lipaAuthorize">PAY & AUTHORIZE</button></div></section>
-<section id="history" class="page"><h1>TRANSACTIONS</h1><p class="sub">Demo transaction records. New local demo actions appear here.</p><div id="historyList" class="list"></div></section>
+<section id="withdraw" class="page"><h1>WITHDRAW <span class="proto-badge">PROTOTYPE / NOT CONNECTED (PHASE 4)</span></h1><p class="sub">Agent withdrawal · Verify the agent before authorization.</p><div class="card"><div class="field"><label>Agent ID or code</label><input id="withdrawAgent" placeholder="AGENT-001 or 0712345678"></div><div class="field"><label>Store / agent reference</label><input id="withdrawStore" placeholder="Optional store number"></div><button class="btn secondary" id="verifyWithdrawAgent">VERIFY AGENT</button><div id="withdrawAgentStatus" class="hint"></div><div class="field"><label>Source</label><select id="withdrawSource" class="control"><option>M-PESA</option><option>Bank</option><option>BEAST Wallet</option><option>T-Kash</option><option>Airtel Money</option></select></div><div class="field"><label>Amount (<span class="cur">KES</span>)</label><input id="withdrawAmount" type="number" min="1" placeholder="500"></div><div class="stat"><small>Cost preview</small><div class="balance-source"><span>Amount</span><b id="withdrawCost">KES 0.00</b></div><div class="balance-source"><span>Fee</span><b id="withdrawFee">KES 0.00</b></div><div id="withdrawSplit"></div></div><div class="field"><label>PIN</label><input id="withdrawPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN"></div><button class="btn" id="withdrawAuthorize">WITHDRAW & AUTHORIZE</button></div></section>
+<section id="lipana" class="page"><h1>LIPA NA <span class="proto-badge">PROTOTYPE / NOT CONNECTED (PHASE 4)</span></h1><p class="sub">Pay a business · Verify destination before payment.</p><div class="card"><div class="field"><label>Payment method</label><select id="lipaMethod" class="control"><option>M-PESA</option><option>Bank</option><option>Card</option><option>BEAST Wallet</option><option>T-Kash</option><option>Airtel Money</option></select></div><div class="field"><label>Payment type</label><select id="lipaType" class="control"><option value="pochi">Pochi la Biashara</option><option value="till">Buy Goods / Till</option><option value="bill">PayBill</option><option value="account">Account / Other</option><option value="beast">BEAST ID</option></select></div><div id="lipaDestinationFields"><div class="field"><label>Business phone / BEAST number</label><input id="lipaDestination" placeholder="Phone number or BEAST ID"></div></div><div class="field"><label>Amount (<span class="cur">KES</span>)</label><input id="lipaAmount" type="number" min="1" placeholder="100"></div><button class="btn secondary" id="verifyLipa">VERIFY DESTINATION</button><div id="lipaVerified" class="namecard hide"><strong>DESTINATION · DEMO</strong><div id="lipaBusinessName">Demo business</div></div><div class="stat"><small>Cost preview</small><div class="balance-source"><span>Amount</span><b id="lipaCost">KES 0.00</b></div><div class="balance-source"><span>Fee</span><b id="lipaFee">KES 0.00</b></div><div class="balance-source"><span>Total</span><b id="lipaTotal">KES 0.00</b></div><div id="lipaSplit"></div></div><div class="field"><label>PIN</label><input id="lipaPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN"></div><button class="btn" id="lipaAuthorize">PAY & AUTHORIZE</button></div></section>
+<section id="history" class="page"><h1>TRANSACTIONS</h1><p class="sub">Live PostgreSQL simulated transfers and owner-issued test funding records. Tap any entry for receipt details.</p><div class="actions" style="justify-content:space-between;align-items:center;margin-bottom:8px"><div class="tabs" style="margin:0;flex:1" role="tablist"><button class="tab active" type="button" data-histfilter="all">All</button><button class="tab" type="button" data-histfilter="sent">Sent</button><button class="tab" type="button" data-histfilter="received">Received</button><button class="tab" type="button" data-histfilter="funding">Test Funding</button></div><button class="btn secondary smallbtn" type="button" id="refreshHistory">↻ Refresh</button></div><div id="historyList" class="list"></div></section>
 
 <section id="business" class="page">
-<h1>BEAST BUSINESS</h1>
+<h1>BEAST BUSINESS <span class="proto-badge">PROTOTYPE / NOT CONNECTED (PHASE 3–5)</span></h1>
 <p class="sub">Choose a business service, register, enjoy 7 days free, then subscribe monthly to continue. This is a local prototype; it does not charge money.</p>
 <div class="tabs" role="tablist" aria-label="Business sections">
 <button class="tab active" type="button" data-biz-tab="dashboard">📊 Dashboard</button>
@@ -149,32 +159,36 @@ details.notice summary{cursor:pointer}
 <div class="notice">Security rule: biometric recognition must never charge a customer by itself. Every payment needs transaction-specific authorization. Held funds require an appropriate regulated safeguarding or escrow arrangement.</div>
 </section>
 
-<section id="profile" class="page"><h1>BEAST IDENTITY</h1><p class="sub">Your registered account details.</p><div class="card"><div class="center"><div class="mark" style="width:70px;height:70px;border-radius:50%;margin:0 auto 10px;font-size:32px">B</div><h2 id="profileName">KRISH KRISHNA</h2><span class="pill" id="profileBeastId">BEAST-017335</span></div><div class="divider"></div><div class="balance-source"><span>Phone</span><b id="profilePhone">0712345678</b></div><div class="balance-source"><span>International</span><b id="profileInternational">+254712345678</b></div><div class="balance-source"><span>National ID</span><b id="profileId">12345678</b></div><div class="balance-source"><span>Total balance (demo)</span><b id="profileBalance">KES 7,564.00</b></div><div class="balance-source"><span>Password storage</span><b>Local demo only</b></div><div class="notice">This standalone HTML is a prototype, not a secure financial service. Do not enter real credentials. Secure salted password/PIN hashing and identity checks must be implemented on the backend.</div><button class="btn secondary" data-page="settings">Edit settings</button></div></section>
-<section id="security" class="page"><h1>BEAST SHIELD</h1><p class="sub">Security centre · visual scanner preview.</p><div class="card center"><div class="security-radar"><span style="font-size:36px">🛡️</span></div><h2>Session protected</h2><p class="sub">Local interface scanner animation only. It does not scan devices or verify real threats.</p><span class="pill">DEMO MODE</span></div><div class="section-label">Security events</div><div class="list"><div class="item"><span>🔐</span><div class="grow"><b>Identity screen available</b><small>PIN required for demo authorizations</small></div><span class="pill">INFO</span></div><div class="item"><span>🛡️</span><div class="grow"><b>BEAST Shield</b><small>Real fraud monitoring requires a trusted backend.</small></div><span class="pill">DEMO</span></div></div></section>
-<section id="notifications" class="page"><h1>NOTIFICATIONS</h1><p class="sub">App alerts and activity notices.</p><div class="list"><div class="item"><span>🛡️</span><div class="grow"><b>Welcome to BEAST Money</b><small>You're viewing the interactive prototype. No real payments are connected.</small></div><span class="pill">NEW</span></div><div id="dynamicNotifications"></div></div></section>
+<section id="profile" class="page"><h1>BEAST IDENTITY</h1><p class="sub">Your registered database account details.</p><div class="card"><div class="center"><div class="mark" style="width:70px;height:70px;border-radius:50%;margin:0 auto 10px;font-size:32px">B</div><h2 id="profileName">—</h2><span class="pill" id="profileBeastId">BEAST-------</span></div><div class="divider"></div><div class="balance-source"><span>Phone</span><b id="profilePhone">—</b></div><div class="balance-source"><span>International</span><b id="profileInternational">—</b></div><div class="balance-source"><span>National ID</span><b id="profileId">—</b></div><div class="balance-source"><span>Identity verification</span><b id="profileKycStatus">Unverified</b></div><div class="balance-source"><span>Database wallet balance</span><b id="profileBalance">KES 0.00</b></div><div class="balance-source"><span>Credential security</span><b>Server-hashed (scrypt + keyed HMAC)</b></div><div class="notice">Your BEAST ID and double-entry ledger wallet are backed by PostgreSQL. Funds in Phase 2 are simulated test funds only; real-money payment rails and live KYC providers connect in Phases 3–5.</div><button class="btn secondary" data-page="settings">Edit settings</button></div></section>
+<section id="security" class="page"><h1>BEAST SHIELD</h1><p class="sub">Security centre · visual scanner preview.</p><div class="card center"><div class="security-radar"><span style="font-size:36px">🛡️</span></div><h2>Session protected</h2><p class="sub">Local interface scanner animation only. It does not scan devices or verify real threats.</p><span class="pill">SESSION ACTIVE</span></div><div class="section-label">Security events</div><div class="list"><div class="item"><span>🔐</span><div class="grow"><b>HttpOnly Cookie Session</b><small>Authentication session managed by BEAST backend</small></div><span class="pill">ACTIVE</span></div><div class="item"><span>🛡️</span><div class="grow"><b>BEAST Shield</b><small>Server-side keyed PIN hashing &amp; brute-force rate limiting active</small></div><span class="pill">ENABLED</span></div></div></section>
+<section id="notifications" class="page"><h1>NOTIFICATIONS</h1><p class="sub">App alerts and activity notices.</p><div class="list"><div class="item"><span>🛡️</span><div class="grow"><b>Welcome to BEAST Money</b><small>Database registration, simulated test wallet funding, and same-currency P2P transfers are active (SIMULATED TEST FUNDS ONLY). External payment rails remain disabled.</small></div><span class="pill">NEW</span></div><div id="dynamicNotifications"></div></div></section>
 <section id="settings" class="page"><h1>SETTINGS</h1><p class="sub">App settings · Control appearance and security.</p><div class="card"><h3>Appearance</h3><p class="sub">Light or dark mode</p><div class="actions"><button class="btn secondary" id="darkMode">Dark</button><button class="btn secondary" id="lightMode">Light</button></div><div class="divider"></div><h3>Notifications</h3><label class="checkline"><input type="checkbox" id="alertsToggle" checked> Transaction alerts</label><div class="divider"></div><h3>Screen security</h3><label class="checkline"><input type="checkbox" id="visibilityToggle" checked> Visibility events (local preview)</label><div class="divider"></div><h3>Biometric placeholder</h3><p class="sub">Future device authentication</p><button class="btn secondary" id="bioBtn">Set up biometrics</button></div>
-<div class="section-label">COUNTRY &amp; CURRENCY</div><div class="card"><h3>Operating country</h3><p class="sub">BEAST WORLD uses one platform with a configuration for each country: currency, payment methods, fees, limits and identity rules. Choosing a country is a setting. It does not prove your identity or residence.</p><div class="field"><label for="settingsCountry">Country</label><select id="settingsCountry" class="control"></select></div><div id="countryDetails"></div><button class="btn" id="switchCountry" style="margin-top:12px">APPLY COUNTRY</button><div class="notice">All ten countries run in demo mode. Real-money services need provider agreements, approvals and legal checks in each country first.</div></div>
-<div class="section-label">RECEIVING</div><div class="card"><h3>Receiving methods</h3><p class="sub">Choose which channels buyers can use to pay you. BEAST Wallet is always enabled.</p><div class="field"><label>Receiving channel</label><select id="receiveMethod" class="control"><option>BEAST Wallet</option><option>Pochi la Biashara</option><option>Till</option><option>PayBill</option><option>Bank Account</option><option>Card</option></select></div><div class="field"><label>Destination / account</label><input id="receiveDestination" placeholder="Phone, business, bank or card reference"></div><button class="btn" id="saveReceiveMethod">SAVE RECEIVING METHOD</button><div class="section-label" style="font-size:16px">Enabled receiving methods</div><div id="receivingMethods"></div></div>
-<div class="section-label">ADD / UPDATE PAYMENT SOURCE</div><div class="card"><p class="sub">Connect a simulated payment source to your BEAST identity.</p><div class="field"><label>Payment source</label><select id="sourceType" class="control"><option>T-Kash</option><option>M-PESA</option><option>Airtel Money</option><option>Bank</option><option>Card</option><option>BEAST Wallet</option></select></div><div class="field"><label>Phone / account number</label><input id="sourceNumber" placeholder="Phone or account (letters and digits ok)"></div><div class="field"><label>Demo balance (<span class="cur">KES</span>)</label><input id="sourceBalance" type="number" min="0" value="0"></div><button class="btn" id="saveSource">SAVE PAYMENT SOURCE</button><div id="savedSources" class="list" style="margin-top:12px"></div></div>
-<div class="section-label">CHANGE BEAST PIN</div><div class="card"><div class="field"><label>Current PIN</label><input id="currentPin" type="password" inputmode="numeric" maxlength="6"></div><div class="field"><label>New PIN</label><input id="newPin" type="password" inputmode="numeric" maxlength="6"></div><div class="field"><label>Confirm new PIN</label><input id="confirmPin" type="password" inputmode="numeric" maxlength="6"></div><button class="btn" id="changePin">CHANGE PIN</button><div class="divider"></div><h3>Change BEAST password</h3><div class="field"><label>Current password</label><input id="currentPassword" type="password"></div><div class="field"><label>New password</label><input id="newPassword" type="password"></div><div class="field"><label>Confirm new password</label><input id="confirmPassword" type="password"></div><button class="btn" id="changePassword">CHANGE PASSWORD</button><div class="divider"></div><button class="btn danger" id="resetDemo">RESET DEMO DATA</button></div></section>
-<section id="savings" class="page"><h1>BEAST SAVINGS</h1><p class="sub">Send BEAST Wallet to BEAST Wallet and pay the same fee as Safaricom. 20% of that fee comes back to you here. You can move it to your wallet once a month.</p>
+<div class="section-label">COUNTRY &amp; CURRENCY</div><div class="card"><h3>Operating country</h3><p class="sub">BEAST WORLD uses one platform with a configuration for each country: currency, payment methods, fees, limits and identity rules. Your registered database account country stays fixed in Phase 1; choosing a country here previews regional info.</p><div class="field"><label for="settingsCountry">Country</label><select id="settingsCountry" class="control"></select></div><div id="countryDetails"></div><button class="btn" id="switchCountry" style="margin-top:12px">PREVIEW COUNTRY INFO</button><div class="notice">Real-money payment rails require provider agreements, approvals and legal checks in each country.</div></div>
+<div class="section-label">RECEIVING</div><div class="card"><h3>Receiving methods</h3><p class="sub">Preview channels for local layout reference (Phase 4 backend settlement pending).</p><div class="field"><label>Receiving channel</label><select id="receiveMethod" class="control"><option>BEAST Wallet</option><option>Pochi la Biashara</option><option>Till</option><option>PayBill</option><option>Bank Account</option><option>Card</option></select></div><div class="field"><label>Destination / account</label><input id="receiveDestination" placeholder="Phone, business, bank or card reference"></div><button class="btn" id="saveReceiveMethod">SAVE RECEIVING METHOD</button><div class="section-label" style="font-size:16px">Enabled receiving methods</div><div id="receivingMethods"></div></div>
+<div class="section-label">PAYMENT SOURCES (PROTOTYPE PREVIEW)</div><div class="card"><p class="sub">External provider connectors are prototypes in Phase 1. Your BEAST Wallet balance comes strictly from the database.</p><div class="field"><label>Payment source</label><select id="sourceType" class="control"><option>T-Kash</option><option>M-PESA</option><option>Airtel Money</option><option>Bank</option><option>Card</option><option>BEAST Wallet</option></select></div><div class="field"><label>Phone / account number</label><input id="sourceNumber" placeholder="Phone or account (letters and digits ok)"></div><div class="field"><label>Prototype preview balance (<span class="cur">KES</span>)</label><input id="sourceBalance" type="number" min="0" value="0"></div><button class="btn" id="saveSource">SAVE PROTOTYPE SOURCE</button><div id="savedSources" class="list" style="margin-top:12px"></div></div>
+<div class="section-label">CHANGE BEAST PIN</div><div class="card"><div class="field"><label>Current PIN (4–6 digits)</label><input id="currentPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div><div class="field"><label>New PIN (4–6 digits)</label><input id="newPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div><div class="field"><label>Confirm new PIN</label><input id="confirmPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div><button class="btn" id="changePin">CHANGE PIN</button><div class="divider"></div><h3>Change BEAST password</h3><div class="field"><label>Current password</label><input id="currentPassword" type="password" autocomplete="current-password"></div><div class="field"><label>New password (10–128 characters)</label><input id="newPassword" type="password" autocomplete="new-password"></div><div class="field"><label>Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password"></div><button class="btn" id="changePassword">CHANGE PASSWORD</button><div class="divider"></div><button class="btn danger" id="resetDemo">CLEAR LOCAL PROTOTYPE CACHE</button></div></section>
+<section id="savings" class="page"><h1>BEAST SAVINGS <span class="proto-badge">PROTOTYPE / NOT CONNECTED (PHASE 4)</span></h1><p class="sub">Send BEAST Wallet to BEAST Wallet and pay the same fee as Safaricom. 20% of that fee comes back to you here. You can move it to your wallet once a month.</p>
 <div class="card"><div class="eyebrow">SAVINGS BALANCE</div><div class="big-balance" id="savBal">KES 0.00</div><p class="hint" id="savNote"></p><div class="field"><label>PIN</label><input id="savPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN"></div><button class="btn" id="savWithdraw">WITHDRAW TO BEAST WALLET</button><p class="hint" style="margin-top:10px"><button class="link" id="savDemoMonth" style="background:none;border:0;color:var(--green)">Demo: start a new month</button></p></div>
 <div class="section-label">Recent savings</div><div id="savList" class="list"></div></section>
-<section id="card" class="page"><h1>BEAST CARD</h1><p class="sub">Black, emerald and gold. Buy your card with your BEAST Wallet.</p>
+<section id="card" class="page"><h1>BEAST CARD <span class="proto-badge">PROTOTYPE / NOT CONNECTED (PHASE 5)</span></h1><p class="sub">Black, emerald and gold. Buy your card with your BEAST Wallet.</p>
 <div class="bcard"><div class="bc-top"><span class="bc-crown">♛</span><b>BEAST</b><span class="pill" id="bcStatus">Not ordered</span></div><div class="bc-num" id="bcNum">•••• •••• •••• ••••</div><div class="bc-bot"><span id="bcName">NAME</span><span id="bcFlag"></span></div></div>
 <div id="cardBuy" class="card"><h2>Get your card</h2><p class="sub">Indicative price for your country: <b id="cardPrice">KES 100.00</b>. Paid only from your BEAST Wallet.</p><div class="field"><label>Delivery town / address</label><input id="cardTown" maxlength="80" placeholder="e.g. Westlands, Nairobi"></div><div class="field"><label>PIN</label><input id="cardPin" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN"></div><button class="btn" id="cardBuyBtn">Buy BEAST Card</button></div>
 <div id="cardOwn" class="card hide"><h2>Your order</h2><p class="hint" id="cardInfo"></p><div id="cardSteps" class="csteps"></div><div class="actions" style="margin-top:12px"><button class="btn secondary" id="cardNext">Demo: next step</button><button class="btn" id="cardActivate">Activate card</button><button class="btn secondary" id="cardFreeze">Freeze card</button></div></div>
 <div class="notice">Prototype card. It is not a Visa or Mastercard payment card. A working card needs an authorized issuing partner. The price is an indicative demo and can differ by country, delivery and taxes.</div></section>
 </main>
 <nav class="bottomnav" aria-label="Main"><button class="active" data-page="home"><span>🏠</span>Home</button><button data-page="travel"><span>✈️</span>Travel</button><button data-page="technologies"><span>🚀</span>Technologies</button></nav>
-<div id="menuOverlay" class="overlay"><aside class="drawer"><div class="drawer-head"><strong>BEAST MENU</strong><button class="btn secondary smallbtn" id="closeMenu">×</button></div><div class="drawer-user"><b id="drawerName">KRISH KRISHNA</b><small style="display:block;color:var(--muted);margin-top:4px" id="drawerId">BEAST-017335</small></div><button class="menuitem" data-page="home"><span>🏠</span>Home</button><button class="menuitem" data-page="send"><span>📤</span>Send</button><button class="menuitem" data-page="bulk"><span>📥</span>Bulk Send</button><button class="menuitem" data-page="receive"><span>🤝</span>Receive</button><button class="menuitem" data-page="withdraw"><span>🏧</span>Withdraw</button><button class="menuitem" data-page="lipana"><span>🛒</span>Lipa Na</button><button class="menuitem" data-page="history"><span>🧾</span>History</button><button class="menuitem" data-page="statements"><span>📊</span>Statements</button><button class="menuitem" data-page="savings"><span>🐾</span>Savings</button><button class="menuitem" data-page="card"><span>💳</span>BEAST Card</button><button class="menuitem" data-page="travel"><span>✈️</span>Travel</button><button class="menuitem" data-page="technologies"><span>🚀</span>Technologies</button><button class="menuitem" data-page="profile"><span>👤</span>Profile</button><button class="menuitem" data-page="security"><span>🛡️</span>Security</button><button class="menuitem" data-page="notifications"><span>🔔</span>Notifications</button><button class="menuitem" data-page="settings"><span>⚙️</span>Settings</button><button class="menuitem logout" id="logout"><span>🚪</span>Logout</button><div class="notice">Menu and screens are interactive. Payments are simulated locally.</div></aside></div>
-<div id="entry"><div class="entrybox"><div class="entrybrand"><div class="mark">B</div><h1>BEAST</h1><p id="entryTag">MONEY TRANSFER · KENYA PAYMENT PROTOTYPE</p></div>
-<div class="entry-step active" id="entry-register"><h2>Create your BEAST identity</h2><p class="sub">Register to explore the interactive wallet prototype.</p><div class="field"><label for="regCountry">Country</label><select id="regCountry" class="control"></select><small class="hint" id="regCountryInfo"></small></div><div class="field"><label>Phone number</label><input id="regPhone" inputmode="tel" placeholder="0712345678 or +254712345678"></div><div class="field"><label id="regIdLabel">National ID number</label><input id="regId" inputmode="numeric" placeholder="National ID number"></div><div class="actions"><button class="btn secondary" id="scanName">◎ SCAN ID NAME</button></div><div class="namecard"><strong>AI ID NAME SCANNER · PREVIEW</strong><div id="scanNameDisplay">Name not scanned</div><input id="regName" placeholder="Full name (editable)"></div><div class="field"><label>Password</label><input id="regPassword" type="password" placeholder="Create password"></div><div class="field"><label>Confirm password</label><input id="regPassword2" type="password" placeholder="Repeat password"></div><div class="field"><label>PIN (4–6 digits)</label><input id="regPin" type="password" inputmode="numeric" maxlength="6" placeholder="Create PIN"></div><label class="checkline"><input type="checkbox" id="termsCheck"> I agree to the <a href="#terms" id="showTerms" style="color:var(--green)">Terms and Conditions</a>. This is a demo, not a real financial account.</label><div id="regError" class="notice bad hide"></div><button class="btn" style="width:100%;margin-top:15px" id="registerNext">REGISTER</button><p class="center legal">Already have an account? <button id="showLogin" style="background:none;border:0;color:var(--green);font-weight:850">Login</button></p></div>
-<div class="entry-step" id="entry-login"><h2>Login to BEAST</h2><p class="sub">Use the demo account you registered on this device.</p><div class="field"><label for="loginCountry">Country</label><select id="loginCountry" class="control"></select></div><div class="field"><label>Phone number</label><input id="loginPhone" placeholder="Phone number"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Password"></div><div class="field"><label>PIN</label><input id="loginPin" type="password" inputmode="numeric" placeholder="PIN"></div><div id="loginError" class="notice bad hide"></div><button class="btn" style="width:100%" id="loginNext">LOGIN & CONTINUE</button><p class="center legal">New to BEAST? <button id="showRegister" style="background:none;border:0;color:var(--green);font-weight:850">Register</button></p></div>
-<div class="entry-step" id="entry-confirm"><h2>Confirm your details</h2><p class="sub">Review the identity before generating your demo BEAST ID.</p><div class="namecard"><strong>BEAST IDENTITY CARD</strong><div id="confirmName">—</div><small id="confirmPhone"></small><div class="divider"></div><small>National ID: <b id="confirmId"></b></small></div><div class="notice">Please check the details carefully. Name scanning is a visual demo; it does not read or verify a real national ID.</div><button class="btn" style="width:100%" id="confirmCreate">CONFIRM & OPEN BEAST</button><button class="btn secondary" style="width:100%;margin-top:8px" id="editDetails">EDIT DETAILS</button></div>
-<div class="entry-step" id="entry-terms"><h2>Terms and Conditions</h2><p class="legal">BEAST Money in this file is an interactive front-end prototype for testing layout and navigation. No live bank, mobile money, card, identity verification, or payment provider is connected. Names, account balances, fees, transaction references, and transaction outcomes are sample/demo data. Do not enter real passwords, PINs, or identity details. A production service needs a secure backend, lawful identity verification, provider authorization, encryption, fraud monitoring, audit logging, privacy notices, and regulatory review. You can return to registration without accepting these terms.</p><button class="btn secondary" id="termsBack" style="width:100%;margin-top:14px">BACK TO REGISTRATION</button></div>
+<div id="menuOverlay" class="overlay"><aside class="drawer"><div class="drawer-head"><strong>BEAST MENU</strong><button class="btn secondary smallbtn" id="closeMenu">×</button></div><div class="drawer-user"><b id="drawerName">—</b><small style="display:block;color:var(--muted);margin-top:4px" id="drawerId">BEAST-------</small></div><button class="menuitem" data-page="home"><span>🏠</span>Home</button><button class="menuitem" data-page="send"><span>📤</span>Send</button><button class="menuitem" data-page="bulk"><span>📥</span>Bulk Send</button><button class="menuitem" data-page="receive"><span>🤝</span>Receive</button><button class="menuitem" data-page="withdraw"><span>🏧</span>Withdraw</button><button class="menuitem" data-page="lipana"><span>🛒</span>Lipa Na</button><button class="menuitem" data-page="history"><span>🧾</span>History</button><button class="menuitem" data-page="statements"><span>📊</span>Statements</button><button class="menuitem" data-page="savings"><span>🐾</span>Savings</button><button class="menuitem" data-page="card"><span>💳</span>BEAST Card</button><button class="menuitem" data-page="travel"><span>✈️</span>Travel</button><button class="menuitem" data-page="technologies"><span>🚀</span>Technologies</button><button class="menuitem" data-page="profile"><span>👤</span>Profile</button><button class="menuitem" data-page="security"><span>🛡️</span>Security</button><button class="menuitem" data-page="notifications"><span>🔔</span>Notifications</button><button class="menuitem" data-page="settings"><span>⚙️</span>Settings</button><button class="menuitem logout" id="logout"><span>🚪</span>Logout</button><div class="notice">🧪 Authenticated BEAST backend · Simulated test wallet &amp; P2P transfers active (not real money).</div></aside></div>
+<div id="entry"><div class="entrybox"><div class="entrybrand"><div class="mark">B</div><h1>BEAST</h1><p id="entryTag">MONEY TRANSFER · CUSTOMER PORTAL</p></div>
+<div class="entry-step active" id="entry-loading"><h2>Restoring session</h2><p class="sub center">Connecting securely to BEAST...</p></div>
+<div class="entry-step" id="entry-register"><h2>Create your BEAST account</h2><p class="sub">Register with your details to open your sequential BEAST ID and database wallet.</p><div class="field"><label for="regCountry">Country</label><select id="regCountry" class="control"></select><small class="hint" id="regCountryInfo"></small></div><div class="field"><label for="regPhone">Phone number</label><input id="regPhone" inputmode="tel" autocomplete="tel" placeholder="0712345678 or +254712345678"></div><div class="field"><label id="regIdLabel" for="regId">National ID number</label><input id="regId" inputmode="numeric" autocomplete="off" placeholder="National ID number"><small class="hint" id="regIdHint"></small></div><div class="field"><label for="regName">Full name</label><input id="regName" autocomplete="name" maxlength="120" placeholder="Enter your full name (3–120 characters)"></div><div class="field"><label for="regPassword">Password (10–128 characters)</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="Create password (10–128 characters)"></div><div class="field"><label for="regPassword2">Confirm password</label><input id="regPassword2" type="password" autocomplete="new-password" placeholder="Repeat password"></div><div class="field"><label for="regPin">Transaction PIN (4–6 digits)</label><input id="regPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Create 4–6 digit transaction PIN"><small class="hint">Used to authorize wallet actions. Never used for login.</small></div><label class="checkline"><input type="checkbox" id="termsCheck"> I agree to the <a href="#terms" id="showTerms" style="color:var(--green)">Terms and Conditions</a> and understand all balances and P2P transfers in this test environment use simulated test funds only.</label><div id="regError" class="notice bad hide"></div><button class="btn" style="width:100%;margin-top:15px" id="registerNext">REVIEW DETAILS</button><p class="center legal">Already have an account? <button type="button" id="showLogin" style="background:none;border:0;color:var(--green);font-weight:850">Login</button></p></div>
+<div class="entry-step" id="entry-login"><h2>Login to BEAST</h2><p class="sub">Sign in with your registered country, phone number and password.</p><div class="field"><label for="loginCountry">Country</label><select id="loginCountry" class="control"></select></div><div class="field"><label for="loginPhone">Phone number</label><input id="loginPhone" inputmode="tel" autocomplete="tel" placeholder="Phone number"></div><div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div><div id="loginError" class="notice bad hide"></div><button class="btn" style="width:100%" id="loginNext">LOGIN &amp; CONTINUE</button><p class="center legal">New to BEAST? <button type="button" id="showRegister" style="background:none;border:0;color:var(--green);font-weight:850">Register</button></p></div>
+<div class="entry-step" id="entry-confirm"><h2>Confirm your details</h2><p class="sub">Review and correct your details before opening your BEAST customer account.</p><div class="namecard"><strong>BEAST REGISTRATION SUMMARY</strong><div id="confirmName">—</div><small id="confirmCountry" style="display:block;color:var(--muted);margin-top:4px"></small><small id="confirmPhone" style="display:block;margin-top:4px"></small><div class="divider"></div><small><span id="confirmIdLabel">National ID</span>: <b id="confirmId"></b></small></div><div class="notice">Please verify your name, phone number and National ID carefully. Live KYC verification and real money movement remain disabled in Phase 1.</div><div id="confirmError" class="notice bad hide"></div><button class="btn" style="width:100%" id="confirmCreate">CONFIRM &amp; CREATE BEAST ACCOUNT</button><button class="btn secondary" style="width:100%;margin-top:8px" id="editDetails">EDIT DETAILS</button></div>
+<div class="entry-step" id="entry-terms"><h2>Terms and Conditions</h2><p class="legal">BEAST Money Transfer creates a real database-backed customer account, sequential BEAST ID, and zero-balance wallet in your selected country currency. Passwords and transaction PINs are protected server-side with salted scrypt and keyed HMAC hashing, and National ID numbers are keyed-HMAC protected without storing identity photographs. During this Phase 2 controlled test build, accounts use simulated test funds issued on an internal double-entry ledger for customer-to-customer testing only. These funds have no real-world monetary value, carry zero Phase 2 test fees, and third-party mobile-money, bank, and card rails remain disabled until Phases 3–5.</p><button class="btn secondary" id="termsBack" style="width:100%;margin-top:14px">BACK TO REGISTRATION</button></div>
 </div></div>
+<div id="sendConfirmOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmSendTitle"><div class="modal-card"><span class="sim-badge">🧪 SIMULATED TEST FUNDS ONLY</span><h2 id="confirmSendTitle" style="margin-top:8px">Confirm Simulated Transfer</h2><p class="sub">Review the recipient, amount, and wallet debit before submitting to the ledger.</p><div class="receipt-box" id="sendConfirmDetails"></div><div class="actions" style="margin-top:14px"><button class="btn" id="sendConfirmSubmit" type="button" style="flex:1">CONFIRM &amp; SEND</button><button class="btn secondary" id="sendConfirmCancel" type="button">CANCEL</button></div></div></div>
+<div id="txReceiptOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="receiptTitle"><div class="modal-card"><span class="sim-badge">🧪 SIMULATED TEST FUNDS ONLY — NOT REAL MONEY</span><h2 id="receiptTitle" style="margin-top:8px">Transaction Receipt</h2><div class="receipt-box" id="txReceiptBody"></div><div class="actions" style="margin-top:14px"><button class="btn secondary" id="receiptCopyBtn" type="button">Copy reference</button><button class="btn" id="receiptCloseBtn" type="button" style="flex:1">Done</button></div></div></div>
 <div id="toast" style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);z-index:60;display:none;max-width:90vw;background:#123326;border:1px solid #2e8a61;color:#dffff0;padding:12px 16px;border-radius:13px;box-shadow:var(--shadow)"></div>
+<script src="/shared/beast-api.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -315,8 +329,8 @@ const COUNTRIES={
 };
 let CC='KE';
 const C=()=>COUNTRIES[CC];
-const fmtCur=(n,cur)=>cur+' '+(Number(n)||0).toLocaleString('en-KE',{maximumFractionDigits:2});
-const money=n=>C().cur+' '+(Number(n)||0).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtCur=(n,cur,exp=2)=>cur+' '+(Number(n)||0).toLocaleString('en-KE',{minimumFractionDigits:exp,maximumFractionDigits:exp});
+const money=n=>fmtCur(n,C().cur,(typeof data!=='undefined'&&Number.isInteger(data.minorUnitExponent))?data.minorUnitExponent:(CC==='UG'||CC==='RW'?0:2));
 /* Plan prices are stored in KES and shown in the current country's currency at a DEMO rate (not live). */
 function plan(kes){const c=C();let n=kes*c.rate;if(c.rate!==1){const st=n>=1000?100:n>=100?10:1;n=Math.round(n/st)*st}return c.cur+' '+Math.round(n).toLocaleString('en-KE')}
 const feeFor=n=>{n=Number(n)||0;if(n<=0)return 0;const f=C().fee;return Math.round(Math.min(f.cap,Math.ceil(n/f.step)*f.unit)*100)/100};
@@ -349,78 +363,461 @@ const monthKey=()=>new Date().toISOString().slice(0,7);
 const cardPrice=(c=C())=>c.rate>=10?Math.round(100*c.rate):Math.round(100*c.rate*100)/100;
 const CARD_STEPS=['Ordered','Preparing','Out for delivery','Delivered','Active'];
 function overLimit(n){const l=C().limit;if(n>l){toast('Above the demo limit of '+money(l)+' per transaction for '+C().name+'.');return true}return false}
-function normPhone(v){v=String(v||'').replace(/[\s()-]/g,'');const c=C().call;if(C().phoneFormat==='nanp'){if(v.startsWith('+1'))return v.slice(2);if(v.startsWith('1')&&v.length===11)return v.slice(1);return v}if(v.startsWith('+'+c))return '0'+v.slice(c.length+1);if(v.startsWith(c)&&v.length>=c.length+9)return '0'+v.slice(c.length);return v}
+function normPhone(v,code=CC){
+  const cObj=COUNTRIES[code]||C();
+  v=String(v||'').replace(/[\s()-]/g,'');
+  const c=cObj.call;
+  if(cObj.phoneFormat==='nanp'){
+    if(v.startsWith('+1'))return v.slice(2);
+    if(v.startsWith('+'))return v;
+    if(v.startsWith('1')&&v.length===11)return v.slice(1);
+    return v;
+  }
+  if(v.startsWith('+'+c))return '0'+v.slice(c.length+1).replace(/^0/,'');
+  if(v.startsWith('+'))return v;
+  if(v.startsWith(c)&&v.length>=c.length+9)return '0'+v.slice(c.length).replace(/^0/,'');
+  return v;
+}
 function validPhone(v){const t=String(v).trim();return C().phoneRe.test(normPhone(t))||/^BEAST-\d{1,12}$/i.test(t)||/^[A-Za-z0-9-]{5,30}$/.test(t)}
-function international(p){const d=normPhone(p);if(C().phoneFormat==='nanp')return '+1'+d;if(d.startsWith('0'))return '+'+C().call+d.slice(1);return p||'—'}
+function international(p,code=CC){
+  const cObj=COUNTRIES[code]||C();
+  const s=String(p||'').trim();
+  if(!s)return '—';
+  const d=normPhone(s,code);
+  if(cObj.phoneFormat==='nanp')return /^\d{10}$/.test(d)?'+1'+d:s;
+  if(d.startsWith('0'))return '+'+cObj.call+d.slice(1);
+  return s;
+}
 function buildData(code){
-  const c=COUNTRIES[code],s=n=>Math.round(n*c.rate*100)/100,id='BEAST-017335',ph=c.phoneEx;
-  const sources=c.sources.map(([name,kind,bal])=>({name,kind,number:kind==='mobile'?ph:kind==='wallet'?id:kind==='bank'?c.bank:c.card,balance:kind==='wallet'?s(7564):s(bal)}));
-  const prim=(c.sources.find(x=>x[1]!=='wallet')||c.sources[0])[0];
-  return {name:'KRISH KRISHNA',phone:ph,id:c.idEx,beastId:id,balance:s(7564),pin:'1234',password:'beastdemo',country:code,sources,
-   receiving:c.recv.map(([name,on,k])=>({name,on:!!on,destination:k==='id'?id:k==='phone'?ph:'—'})),
-   transactions:[{type:'Withdraw',sign:'-',amount:s(500),detail:'Agent cash withdrawal',recipient:'Demo agent',source:prim,ref:'BST-03117270-424',date:'18/10/2026, 08:58:37',fee:s(7),provider:s(29)},
-     {type:'Buyer Payment',sign:'+',amount:s(100),detail:'Buyer payment from Alice Njeri via wallet',recipient:'KRISH KRISHNA',source:prim,ref:'BST-13494472-351',date:'13/10/2026, 20:44:54',fee:s(7),provider:0}],registered:false,savings:0,savingsMonth:'',cards:[]};
+  const c=COUNTRIES[code];
+  const exp=(code==='UG'||code==='RW')?0:2;
+  return {
+    name:'—',phone:'',idMasked:'—',beastId:'BEAST-------',kycStatus:'unverified',
+    balance:0,minorUnitExponent:exp,country:code,wallets:[],
+    sources:[{name:'BEAST Wallet',kind:'wallet',number:'—',balance:0}],
+    receiving:c.recv.map(([name,on,k])=>({name,on:k==='id',destination:k==='id'?'BEAST Wallet':'—'})),
+    walletStatus:'active',controls:{pauseTransfers:false,pauseFunding:false,emergencyLockdown:false,p2pMaxSingleKesEq:150000},transactions:[],registered:false,savings:0,savingsMonth:'',cards:[],usd:0
+  };
 }
 const defaultData=()=>buildData(CC);
-let data=defaultData(),recipientVerified=false,withdrawAgentVerified=false,lipaVerified=false,buyerAccount='',agentVerified=false,bulkRows=[];
-function toast(msg){const el=$('#toast');el.textContent=msg;el.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>el.style.display='none',2800)}
-function save(){try{localStorage.setItem('beastMoneyDemo',JSON.stringify({...data,pin:undefined,password:undefined}))}catch(e){}}
-function load(){try{const x=JSON.parse(localStorage.getItem('beastMoneyDemo'));if(x&&x.name)data={...defaultData(),...x}}catch(e){}}
+let data=defaultData(),authState={authenticated:false,user:null,wallets:[]},pendingRegistration=null,activeCountryCodes=new Set(Object.keys(COUNTRIES));
+let recipientVerified=false,verifiedRecipient=null,pendingTransferAttempt=null,historyFilter='all',withdrawAgentVerified=false,lipaVerified=false,buyerAccount='',agentVerified=false,bulkRows=[];
+function toast(msg){const el=$('#toast');el.textContent=msg;el.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>el.style.display='none',3200)}
+function scrubLegacyDemoStorage(){try{localStorage.removeItem('beastMoneyDemo')}catch(e){}}
+function save(){scrubLegacyDemoStorage()}
+function load(){scrubLegacyDemoStorage()}
 function showEntry(step){$$('.entry-step').forEach(x=>x.classList.remove('active'));$('#entry-'+step).classList.add('active');$('#entry').style.display='flex'}
 function hideEntry(){$('#entry').style.display='none';renderProfile();showPage('home')}
-function showPage(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('#menuOverlay').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(id==='usd')usdRender();if(id==='history')renderHistory();if(id==='savings')renderSavings();if(id==='card')renderCard();if(id==='statements')renderStatements();if(id==='settings')renderSettings();if(id==='profile')renderProfile();if(id==='travel')loadTravel();if(id==='balance'){$('#balId').value='';$('#balName').value='';$('#balPin').value='';$('#balanceResult').classList.add('hide')}}
+function showPage(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('#menuOverlay').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(id==='usd')usdRender();if(id==='history'){loadTransactionsList(historyFilter)}if(id==='savings')renderSavings();if(id==='card')renderCard();if(id==='statements'){loadWalletOverview().then(()=>renderStatements())}if(id==='settings')renderSettings();if(id==='profile')renderProfile();if(id==='home'||id==='send'){loadWalletOverview()}if(id==='travel')loadTravel();if(id==='balance'){$('#balName').value='';$('#balPin').value='';$('#balanceResult').classList.add('hide')}}
+function mapWalletTx(tx){
+  return {
+    reference:tx.reference,
+    kind:tx.kind||'transfer_out',
+    direction:tx.direction||'debit',
+    amount:Number(tx.amount)||0,
+    amountStr:String(tx.amount||'0'),
+    fee:Number(tx.fee)||0,
+    feeStr:String(tx.fee||'0'),
+    currencyCode:tx.currencyCode||C().cur,
+    minorUnitExponent:Number.isInteger(tx.minorUnitExponent)?tx.minorUnitExponent:data.minorUnitExponent,
+    status:tx.status||'completed',
+    note:tx.note||'',
+    counterpartyBeastId:tx.counterpartyBeastId||'—',
+    counterpartyName:tx.counterpartyName||'—',
+    simulated:tx.simulated!==false,
+    environment:tx.environment||'simulated_test',
+    createdAt:tx.createdAt||tx.completedAt||null
+  };
+}
+function renderControlBanners(){
+  const paused=Boolean(data.controls&&(data.controls.pauseTransfers||data.controls.emergencyLockdown));
+  const msg='⚠️ Simulated wallet transfers are currently paused by BEAST emergency controls. Viewing balances and receipts remains available.';
+  const gb=$('#emergencyPauseBanner');if(gb){gb.textContent=msg;gb.classList.toggle('hide',!paused)}
+  const sb=$('#sendPauseAlert');if(sb){sb.textContent=msg;sb.classList.toggle('hide',!paused)}
+  const btn=$('#sendAuthorize');if(btn)btn.disabled=paused||data.walletStatus==='frozen';
+}
+async function loadWalletOverview(){
+  if(!authState.authenticated||!window.BEAST_API||!BEAST_API.wallet)return;
+  try{
+    const ov=await BEAST_API.wallet.overview();
+    if(ov.wallet){
+      const w=ov.wallet;
+      data.wallets=Array.isArray(ov.wallets)&&ov.wallets.length?ov.wallets:[w];
+      data.balance=Number(w.balance)||0;
+      if(Number.isInteger(w.minorUnitExponent))data.minorUnitExponent=w.minorUnitExponent;
+      data.walletStatus=w.status||'active';
+      data.sources=data.wallets.map(x=>({name:'BEAST Wallet ('+x.currencyCode+')',kind:'wallet',number:data.beastId,balance:Number(x.balance)||0,currencyCode:x.currencyCode,minorUnitExponent:x.minorUnitExponent}));
+    }
+    if(ov.controls)data.controls=ov.controls;
+    if(Array.isArray(ov.recentTransactions)){
+      data.transactions=ov.recentTransactions.map(mapWalletTx);
+    }
+    renderProfile();renderHistory();renderStatements();renderSettings();renderControlBanners();paintSend();
+  }catch(err){}
+}
+async function loadTransactionsList(type=historyFilter){
+  historyFilter=type||'all';
+  $$('[data-histfilter]').forEach(b=>b.classList.toggle('active',b.dataset.histfilter===historyFilter));
+  if(!authState.authenticated||!window.BEAST_API||!BEAST_API.wallet)return renderHistory();
+  try{
+    const res=await BEAST_API.wallet.transactions({type:historyFilter,limit:60});
+    if(Array.isArray(res.transactions)){
+      data.transactions=res.transactions.map(mapWalletTx);
+    }
+    renderHistory();renderStatements();
+  }catch(err){toast(err&&err.message?err.message:'Could not load transactions.')}
+}
+function applyAuthenticatedSession(res){
+  const u=res.user;
+  const wallets=Array.isArray(res.wallets)&&res.wallets.length?res.wallets:(res.wallet?[res.wallet]:[]);
+  authState={authenticated:true,user:u,wallets};
+  if(u.countryCode&&COUNTRIES[u.countryCode])CC=u.countryCode;
+  const c=C();
+  const primaryWallet=wallets.find(w=>w.currencyCode===c.cur)||wallets[0]||{currencyCode:c.cur,balance:'0.00',minorUnitExponent:(CC==='UG'||CC==='RW')?0:2};
+  const numericBal=Number(primaryWallet.balance)||0;
+  const exp=Number.isInteger(primaryWallet.minorUnitExponent)?primaryWallet.minorUnitExponent:((CC==='UG'||CC==='RW')?0:2);
+  data={
+    ...buildData(CC),
+    name:u.fullName||'Customer',
+    phone:u.phone||'',
+    idMasked:u.idMasked||'On file',
+    beastId:u.beastId||'—',
+    kycStatus:u.kycStatus||'unverified',
+    balance:numericBal,
+    minorUnitExponent:exp,
+    country:CC,
+    walletStatus:primaryWallet.status||'active',
+    wallets,
+    sources:wallets.map(w=>({name:'BEAST Wallet ('+w.currencyCode+')',kind:'wallet',number:u.beastId||'—',balance:Number(w.balance)||0,currencyCode:w.currencyCode,minorUnitExponent:w.minorUnitExponent})),
+    receiving:c.recv.map(([name,_on,k])=>({name,on:k==='id',destination:k==='id'?(u.beastId||'BEAST Wallet'):'Not linked'})),
+    transactions:[],
+    registered:true
+  };
+  scrubLegacyDemoStorage();
+  applyCountryUI();
+  renderControlBanners();
+}
+function clearAuthenticatedSession(){
+  authState={authenticated:false,user:null,wallets:[]};
+  pendingRegistration=null;
+  data=defaultData();
+  scrubLegacyDemoStorage();
+  applyCountryUI();
+}
+function moneyRailBlocked(actionName){
+  toast('Real money movement ('+actionName+') is disabled until Phase 4 ledger integration. Your database wallet balance is unchanged.');
+}
 /* ===== Payment source and USD savings ===== */
-function srcNote(id){const s=$('#'+id);if(s&&!s.dataset.noted){s.dataset.noted='1';s.insertAdjacentHTML('afterend','<small class="hint" style="display:block;margin-top:4px">Your BEAST Wallet pays. Top up the wallet from M-PESA, Airtel or your bank first.</small>')}}
-/* USD savings (demo): keep dollars next to the local wallet. Demo rates; real rates need a live feed. */
+function srcNote(id){const s=$('#'+id);if(s&&!s.dataset.noted){s.dataset.noted='1';s.insertAdjacentHTML('afterend','<small class="hint" style="display:block;margin-top:4px">Prototype / Not Connected (Phase 4).</small>')}}
+/* USD savings (prototype preview): keep dollars next to the local wallet. Real conversion requires Phase 4 ledger & live FX. */
 const FX_DEMO={KE:129,TZ:2650,UG:3650,NG:1550,ZM:27},FX_FEE=0.01,USD_MAX=2000;
 const fxRate=()=>FX_DEMO[C().code]||1;
 const usdFmt=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-function usdLine(){const e=$('#homeUsd');if(e)e.textContent='💵 USD savings: '+usdFmt(data.usd||0)}
+function usdLine(){const e=$('#homeUsd');if(e)e.textContent='💵 USD savings (Phase 4): '+usdFmt(data.usd||0)}
 function usdPreview(){const el=$('#usdPrev');if(!el)return;const dirEl=$('#usdDir'),dir=dirEl?dirEl.value:'buy',a=Number(($('#usdAmt')||{}).value);
   if(!(a>0)){el.textContent='Enter an amount to see the fee and what you get.';return}
   if(dir==='buy'){const fee=roundFee(a*FX_FEE),usd=Math.floor((a-fee)/fxRate()*100)/100;el.textContent='You pay '+money(a)+' (fee '+money(fee)+') and get '+usdFmt(usd)+'.'}
   else{const g=a*fxRate(),fee=roundFee(g*FX_FEE);el.textContent='You sell '+usdFmt(a)+' and get '+money(roundFee(g-fee))+' (fee '+money(fee)+').'}}
-function usdRender(){const b=$('#usdBal');if(b)b.textContent=usdFmt(data.usd||0);const r=$('#usdRate');if(r)r.textContent='1 USD = '+money(fxRate())+' (demo rate)';const l=$('#usdLocal');if(l)l.textContent=money(data.balance);$$('.usdCur').forEach(x=>{x.textContent=C().cur});usdPreview()}
-function usdConvert(dir,amount,pin){const a=Number(amount);
-  if(!verifyPin(pin))return 'Incorrect demo PIN.';
-  if(!(a>0))return 'Enter an amount.';
-  if(dir==='buy'){const fee=roundFee(a*FX_FEE),usd=Math.floor((a-fee)/fxRate()*100)/100;
-    if(usd<1)return 'The smallest purchase is 1 US dollar.';
-    if(usd>USD_MAX)return 'Demo limit: '+usdFmt(USD_MAX)+' per conversion.';
-    if(!deductSource('BEAST Wallet',a))return 'Your BEAST Wallet balance is too low.';
-    data.usd=Math.round(((data.usd||0)+usd)*100)/100;
-    addTx('Currency exchange',a,'-','Bought '+usdFmt(usd)+' at '+fxRate(),'BEAST Wallet','USD savings',fee,0,{model:'fx'})}
-  else{if(a<1)return 'The smallest sale is 1 US dollar.';
-    if(a>(data.usd||0))return 'You only have '+usdFmt(data.usd||0)+' in USD savings.';
-    const g=a*fxRate(),fee=roundFee(g*FX_FEE),net=roundFee(g-fee);
-    data.usd=Math.round(((data.usd||0)-a)*100)/100;data.balance=roundFee(data.balance+net);
-    const s=data.sources.find(x=>x.name==='BEAST Wallet');if(s)s.balance=data.balance;
-    addTx('Currency exchange',net,'+','Sold '+usdFmt(a)+' at '+fxRate(),'USD savings','BEAST Wallet',fee,0,{model:'fx'})}
-  save();renderProfile();return ''}
-(function(){const go=$('#usdGo');if(go)go.onclick=()=>{const m=usdConvert($('#usdDir').value,$('#usdAmt').value,$('#usdPin').value);if(m)return toast(m);toast('Converted.');$('#usdAmt').value='';$('#usdPin').value='';usdRender()};
+function usdRender(){const b=$('#usdBal');if(b)b.textContent=usdFmt(data.usd||0);const r=$('#usdRate');if(r)r.textContent='1 USD = '+money(fxRate())+' (indicative rate)';const l=$('#usdLocal');if(l)l.textContent=money(data.balance);$$('.usdCur').forEach(x=>{x.textContent=C().cur});usdPreview()}
+(function(){const go=$('#usdGo');if(go)go.onclick=()=>moneyRailBlocked('USD conversion');
   ['usdDir','usdAmt'].forEach(id=>{const e=$('#'+id);if(e)e.addEventListener('input',usdPreview)})})();
 function notify(msg){const el=$('#dynamicNotifications');if(el){const d=document.createElement('div');d.className='item';d.innerHTML='<span>🔔</span><div class="grow"><b></b><small></small></div>';d.querySelector('b').textContent=msg;d.querySelector('small').textContent=new Date().toLocaleString();el.prepend(d)}$('#noticeCount').textContent='1';}
-function renderProfile(){['profileName','helloName','drawerName'].forEach(id=>$('#'+id).textContent=data.name);$('#profileBeastId').textContent=data.beastId;$('#drawerId').textContent=data.beastId;$('#profilePhone').textContent=data.phone;$('#profileInternational').textContent=international(data.phone);$('#profileId').textContent=data.id;$('#profileBalance').textContent=money(data.balance);$('#homeBalance').textContent=money(data.balance);const pn=$('#payToName');if(pn){pn.textContent=data.name;$('#payToMeta').textContent=data.beastId+' • '+international(data.phone)}const hs=$('#homeSavings');if(hs)hs.textContent='🐾 Savings: '+money(data.savings||0)+' · withdraw once a month';usdLine();if(typeof sendWallet==='function')sendWallet()}
-function renderHistory(){const list=$('#historyList');list.innerHTML='';data.transactions.forEach(t=>{const e=document.createElement('div');e.className='item';const sign=t.sign||'-';e.innerHTML='<span style="font-size:22px">'+(sign==='+'?'↙':'↗')+'</span><div class="grow"><b></b><small></small><small></small><small></small><small></small></div><div class="amount"></div>';e.querySelector('.grow b').textContent=t.type;e.querySelectorAll('small')[0].textContent=t.detail;e.querySelectorAll('small')[1].textContent='Recipient: '+(t.recipient||'—')+' · Source: '+(t.source||'BEAST Wallet');e.querySelectorAll('small')[2].textContent='Reference: '+(t.ref||'BST-DEMO');e.querySelectorAll('small')[3].textContent=(t.date||new Date().toLocaleString())+' · Fee: '+money(t.fee||0)+(t.model?' (BEAST '+money(t.beastFee||0)+' · provider '+money(t.provider||0)+(t.saved?' · saved for you '+money(t.saved):'')+')':' · Provider: '+money(t.provider||0));const a=e.querySelector('.amount');a.textContent=(sign==='+'?'+':'−')+' '+money(t.amount);a.className='amount '+(sign==='+'?'positive':'negative');list.append(e)})}
-function renderStatements(){renderHistory();$('#txCount').textContent=data.transactions.length;const tx=data.transactions,sm=f=>tx.reduce((a,t)=>a+(Number(f(t))||0),0),mi=sm(t=>t.sign==='+'?t.amount:0),mo=sm(t=>t.sign==='-'?t.amount:0);$('#stIn').textContent=money(mi);$('#stOut').textContent=money(mo);$('#stNet').textContent=money(mi-mo);$('#stNet').className=mi-mo<0?'negative':'positive';$('#stFees').textContent=money(sm(t=>t.fee));$('#stProv').textContent=money(sm(t=>t.provider));$('#stBeast').textContent=money(sm(t=>t.beastFee));$('#stSaved').textContent=money(sm(t=>t.saved));const list=$('#statementActivity');list.innerHTML='';data.transactions.slice(0,8).forEach(t=>{const e=document.createElement('div');e.className='item';e.innerHTML='<span>🧾</span><div class="grow"><b></b><small></small><small></small></div><div class="amount"></div>';e.querySelector('b').textContent=t.type;e.querySelectorAll('small')[0].textContent=t.detail;e.querySelectorAll('small')[1].textContent='Ref: '+(t.ref||'BST-DEMO')+' · '+(t.date||'Just now');e.querySelector('.amount').textContent=(t.sign==='+'?'+':'−')+' '+money(t.amount);e.querySelector('.amount').className='amount '+(t.sign==='+'?'positive':'negative');list.append(e)})}
-function renderSettings(){const rm=$('#receivingMethods');rm.innerHTML='';data.receiving.forEach(r=>{const e=document.createElement('div');e.className='balance-source';e.innerHTML='<div><b></b><small style="display:block;color:var(--muted)"></small></div><span class="pill"></span>';e.querySelector('b').textContent=r.name;e.querySelector('small').textContent=r.destination;e.querySelector('.pill').textContent=r.on?'ON':'OFF';e.querySelector('.pill').style.color=r.on?'var(--green)':'var(--muted)';rm.append(e)});const ss=$('#savedSources');ss.innerHTML='';data.sources.forEach(s=>{const e=document.createElement('div');e.className='item';e.innerHTML='<span>💳</span><div class="grow"><b></b><small></small></div><b></b>';e.querySelectorAll('b')[0].textContent=s.name;e.querySelector('small').textContent=s.number||'Not linked';e.querySelectorAll('b')[1].textContent=money(s.balance);ss.append(e)})}
-function addTx(type,amount,sign,detail,source,recipient,fee=0,provider=0,x={}){const ref='BST-'+Math.floor(10000000+Math.random()*89999999)+'-'+Math.floor(100+Math.random()*899);data.transactions.unshift({type,amount:Number(amount),sign,detail,source,recipient,ref,date:new Date().toLocaleString('en-GB'),fee,provider,...x});if(data.transactions.length>100)data.transactions.length=100;save();renderProfile();notify(type+' '+(sign==='+'?'received':'recorded')+' in demo');}
+function txKindTitle(t){if(t.kind==='simulated_funding')return'Simulated Test Funding';return t.direction==='credit'?'Received P2P Transfer':'Sent P2P Transfer'}
+function openReceiptOverlay(r){
+  const box=$('#txReceiptBody');if(!box)return;
+  const exp=Number.isInteger(r.minorUnitExponent)?r.minorUnitExponent:data.minorUnitExponent;
+  const cur=r.currencyCode||C().cur;
+  const rows=[
+    ['Reference',r.reference||'—'],
+    ['Status',String(r.status||'completed').toUpperCase()],
+    ['Environment','SIMULATED TEST FUNDS ONLY'],
+    ['Amount',fmtCur(r.amount,cur,exp)],
+    ['Phase 2 Fee',fmtCur(r.fee||0,cur,exp)],
+    ['From',(r.senderBeastId||'—')+(r.senderName?' · '+r.senderName:'')],
+    ['To',(r.recipientBeastId||'—')+(r.recipientName?' · '+r.recipientName:'')],
+    ['Note',r.note||'—'],
+    ['Timestamp',r.createdAt?new Date(r.createdAt).toLocaleString():new Date().toLocaleString()]
+  ];
+  box.innerHTML='';
+  rows.forEach(([k,v])=>{const d=document.createElement('div');d.className='balance-source';const s=document.createElement('span');s.textContent=k;const b=document.createElement('b');b.style.textAlign='right';b.textContent=v;d.append(s,b);box.append(d)});
+  $('#receiptCopyBtn').dataset.ref=r.reference||'';
+  $('#txReceiptOverlay').classList.add('show');
+}
+async function openTxReceipt(reference){
+  if(!reference)return;
+  try{
+    const res=await BEAST_API.wallet.transaction(reference);
+    if(res&&res.transaction)openReceiptOverlay(res.transaction);
+  }catch(err){toast(err&&err.message?err.message:'Could not load receipt.')}
+}
+function renderTxItem(t){
+  const isCredit=t.direction==='credit';
+  const e=document.createElement('div');
+  e.className='item click';
+  const ico=document.createElement('span');ico.style.fontSize='22px';ico.textContent=t.kind==='simulated_funding'?'🏦':(isCredit?'↙':'↗');
+  const grow=document.createElement('div');grow.className='grow';
+  const title=document.createElement('b');title.textContent=txKindTitle(t)+' ';
+  const badge=document.createElement('span');badge.className='sim-badge';badge.textContent='SIMULATED';title.append(badge);
+  const s1=document.createElement('small');s1.textContent=(isCredit?'From: ':'To: ')+(t.counterpartyName||'—')+' ('+(t.counterpartyBeastId||'—')+')';
+  const s2=document.createElement('small');s2.textContent='Ref: '+(t.reference||'—')+(t.note?' · Note: '+t.note:'');
+  const s3=document.createElement('small');s3.textContent=(t.createdAt?new Date(t.createdAt).toLocaleString():'—')+' · Status: '+String(t.status||'completed').toUpperCase()+' · Fee: '+fmtCur(t.fee||0,t.currencyCode||C().cur,t.minorUnitExponent);
+  grow.append(title,s1,s2,s3);
+  const amt=document.createElement('div');
+  amt.className='amount '+(isCredit?'positive':'negative');
+  amt.textContent=(isCredit?'+':'−')+' '+fmtCur(t.amount,t.currencyCode||C().cur,t.minorUnitExponent);
+  e.append(ico,grow,amt);
+  e.onclick=()=>openTxReceipt(t.reference);
+  return e;
+}
+function renderHomeRecent(){
+  const box=$('#homeRecentList');if(!box)return;
+  box.innerHTML='';
+  if(!data.transactions.length){box.innerHTML='<div class="notice">No simulated wallet transfers or test fundings yet. Ask the BEAST Owner Panel to fund your BEAST ID ('+marketEsc(data.beastId)+') with simulated test funds.</div>';return}
+  data.transactions.slice(0,4).forEach(t=>box.append(renderTxItem(t)));
+}
+function renderProfile(){['profileName','helloName','drawerName'].forEach(id=>$('#'+id).textContent=data.name);$('#profileBeastId').textContent=data.beastId;$('#drawerId').textContent=data.beastId;const hbp=$('#homeBeastIdPill');if(hbp)hbp.textContent=data.beastId;const hws=$('#homeWalletStatus');if(hws){const fr=data.walletStatus==='frozen';hws.textContent=fr?'FROZEN':'ACTIVE';hws.style.borderColor=fr?'#823d3d':'#28654d';hws.style.background=fr?'#2b1111':'#0b2c20';hws.style.color=fr?'#ffc6c6':'#baffdf'}$('#profilePhone').textContent=normPhone(data.phone)||data.phone||'—';$('#profileInternational').textContent=international(data.phone);$('#profileId').textContent=data.idMasked||'—';const kycEl=$('#profileKycStatus');if(kycEl){const map={verified:'Verified',pending_review:'Pending review',rejected:'Rejected',unverified:'Unverified'};kycEl.textContent=map[data.kycStatus]||'Unverified'}$('#profileBalance').textContent=money(data.balance);$('#homeBalance').textContent=money(data.balance);const pn=$('#payToName');if(pn){pn.textContent=data.name;$('#payToMeta').textContent=data.beastId+' • '+international(data.phone)}const hs=$('#homeSavings');if(hs)hs.textContent='🐾 Savings: '+money(data.savings||0)+' · Prototype (Phase 4)';usdLine();renderHomeRecent();renderControlBanners();if(typeof sendWallet==='function')sendWallet()}
+function renderHistory(){const list=$('#historyList');if(!list)return;list.innerHTML='';if(!data.transactions.length){list.innerHTML='<div class="notice">No database transactions in this filter yet.</div>';return}data.transactions.forEach(t=>list.append(renderTxItem(t)))}
+function renderStatements(){const tx=data.transactions||[],cutoff=Date.now()-30*86400000;const recent=tx.filter(t=>!t.createdAt||new Date(t.createdAt).getTime()>=cutoff);$('#txCount').textContent=recent.length;const sm=f=>recent.reduce((a,t)=>a+(Number(f(t))||0),0);const mi=sm(t=>t.direction==='credit'&&t.status!=='reversed'?t.amount:0),mo=sm(t=>t.direction==='debit'&&t.status!=='reversed'?t.amount:0);$('#stIn').textContent=money(mi);$('#stOut').textContent=money(mo);$('#stNet').textContent=money(mi-mo);$('#stNet').className=mi-mo<0?'negative':'positive';$('#stFees').textContent=money(sm(t=>t.fee));$('#stProv').textContent=money(0);$('#stBeast').textContent=money(0);$('#stSaved').textContent=money(0);const list=$('#statementActivity');if(!list)return;list.innerHTML='';if(!recent.length){list.innerHTML='<div class="notice">No statement entries recorded yet.</div>';return}recent.slice(0,12).forEach(t=>list.append(renderTxItem(t)))}
+function renderSettings(){const rm=$('#receivingMethods');rm.innerHTML='';data.receiving.forEach(r=>{const e=document.createElement('div');e.className='balance-source';e.innerHTML='<div><b></b><small style="display:block;color:var(--muted)"></small></div><span class="pill"></span>';e.querySelector('b').textContent=r.name;e.querySelector('small').textContent=r.destination;e.querySelector('.pill').textContent=r.on?'ON':'OFF';e.querySelector('.pill').style.color=r.on?'var(--green)':'var(--muted)';rm.append(e)});const ss=$('#savedSources');ss.innerHTML='';data.sources.forEach(s=>{const e=document.createElement('div');e.className='item';e.innerHTML='<span>💳</span><div class="grow"><b></b><small></small></div><b></b>';e.querySelectorAll('b')[0].textContent=s.name;e.querySelector('small').textContent=s.number||'Not linked';e.querySelectorAll('b')[1].textContent=fmtCur(s.balance,s.currencyCode||C().cur,Number.isInteger(s.minorUnitExponent)?s.minorUnitExponent:data.minorUnitExponent);ss.append(e)})}
+function addTx(){return}
 function setFee(input,amount,fee,total){const n=Math.max(0,Number($(input).value)||0),f=feeFor(n);$(amount).textContent=money(n);$(fee).textContent=money(f);if(total)$(total).textContent=money(n+f);return {n,f,total:n+f}}
 function sourceBalance(name){const s=data.sources.find(x=>x.name.toLowerCase()===name.toLowerCase());return s?Number(s.balance)||0:0}
-function deductSource(name,amount){const s=data.sources.find(x=>x.name.toLowerCase()===name.toLowerCase());if(name==='BEAST Wallet'){if(data.balance<amount)return false;data.balance-=amount;if(s)s.balance=data.balance;return true}if(s){if(s.balance<amount)return false;s.balance-=amount;return true}return false}
-function verifyPin(v){return String(v||'')===String(data.pin)}
+function deductSource(){return false}
+function verifyPin(){return false}
 // Navigation and menu
-$$('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));$('#openMenu').onclick=()=>$('#menuOverlay').classList.add('show');$('#closeMenu').onclick=()=>$('#menuOverlay').classList.remove('show');$('#menuOverlay').addEventListener('click',e=>{if(e.target===$('#menuOverlay'))$('#menuOverlay').classList.remove('show')});$('#logout').onclick=()=>{showEntry('login');$('#menuOverlay').classList.remove('show');toast('Demo session locked. Verify your identity.')};
+$$('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));$('#openMenu').onclick=()=>$('#menuOverlay').classList.add('show');$('#closeMenu').onclick=()=>$('#menuOverlay').classList.remove('show');$('#menuOverlay').addEventListener('click',e=>{if(e.target===$('#menuOverlay'))$('#menuOverlay').classList.remove('show')});
+$('#logout').onclick=async()=>{
+  try{if(window.BEAST_API&&BEAST_API.auth)await BEAST_API.auth.logout()}catch(e){}
+  clearAuthenticatedSession();
+  $('#menuOverlay').classList.remove('show');
+  showEntry('login');
+  toast('Logged out securely.');
+};
 // Registration / login
-$('#scanName').onclick=()=>{const raw=$('#regName').value.trim()||'KRISH KRISHNA';$('#regName').value=raw.toUpperCase();$('#scanNameDisplay').textContent=$('#regName').value;toast('Demo scanner preview: edit the displayed name if needed.')};$('#regName').addEventListener('input',()=>$('#scanNameDisplay').textContent=$('#regName').value||'Name not scanned');$('#showLogin').onclick=()=>showEntry('login');$('#showRegister').onclick=()=>showEntry('register');$('#showTerms').onclick=e=>{e.preventDefault();showEntry('terms')};$('#termsBack').onclick=()=>showEntry('register');$('#registerNext').onclick=()=>{const phone=$('#regPhone').value.trim(),id=$('#regId').value.trim(),name=$('#regName').value.trim(),pw=$('#regPassword').value,pw2=$('#regPassword2').value,pin=$('#regPin').value;let err='';if(!C().phoneRe.test(normPhone(phone)))err='Enter a valid '+C().name+' phone number, like '+C().phoneEx+'.';else if(!C().idRe.test(id))err='Enter a valid '+C().idLabel+' ('+C().idHint+').';else if(name.length<3)err='Scan or enter the full name.';else if(pw.length<6)err='Password must contain at least 6 characters.';else if(pw!==pw2)err='Passwords do not match.';else if(!/^\d{4,6}$/.test(pin))err='PIN must contain 4–6 digits.';else if(!$('#termsCheck').checked)err='Please accept the demo terms and conditions.';if(err){$('#regError').textContent=err;$('#regError').classList.remove('hide');return}data.name=name.toUpperCase();data.phone=normPhone(phone);data.id=id;data.pin=pin;data.password=pw;data.beastId='BEAST-'+String(Math.floor(100000+Math.random()*899999));data.country=CC;syncIdentity();$('#confirmName').textContent=data.name;$('#confirmPhone').textContent=data.phone+' · '+international(data.phone);$('#confirmId').textContent=data.id;showEntry('confirm')};$('#editDetails').onclick=()=>showEntry('register');$('#confirmCreate').onclick=()=>{data.registered=true;save();hideEntry();toast('BEAST ID created for this local demo: '+data.beastId)};$('#loginNext').onclick=()=>{if(normPhone($('#loginPhone').value)!==data.phone||$('#loginPassword').value!==data.password||$('#loginPin').value!==data.pin){$('#loginError').textContent='Details did not match the local demo account. Use your registered phone, password and PIN.';$('#loginError').classList.remove('hide');return}$('#loginError').classList.add('hide');hideEntry();toast('Demo login successful.')};
+$('#showLogin').onclick=()=>{pendingRegistration=null;$('#regError').classList.add('hide');showEntry('login')};
+$('#showRegister').onclick=()=>{$('#loginError').classList.add('hide');showEntry('register')};
+$('#showTerms').onclick=e=>{e.preventDefault();showEntry('terms')};
+$('#termsBack').onclick=()=>showEntry('register');
+$('#registerNext').onclick=()=>{
+  const phone=$('#regPhone').value.trim(),id=$('#regId').value.trim(),name=$('#regName').value.trim().replace(/\s+/g,' '),pw=$('#regPassword').value,pw2=$('#regPassword2').value,pin=$('#regPin').value.trim();
+  const c=C();
+  let err='';
+  if(!activeCountryCodes.has(CC))err='Selected country is not active right now.';
+  else if(!c.phoneRe.test(normPhone(phone,CC)))err='Enter a valid '+c.name+' phone number, like '+c.phoneEx+'.';
+  else if(!c.idRe.test(id))err='Enter a valid '+c.idLabel+' ('+c.idHint+').';
+  else if(name.length<3||name.length>120)err='Enter your full name (3–120 characters).';
+  else if(pw.length<10||pw.length>128)err='Password must contain 10–128 characters.';
+  else if(pw!==pw2)err='Passwords do not match.';
+  else if(!/^\d{4,6}$/.test(pin))err='Transaction PIN must contain 4–6 digits.';
+  else if(!$('#termsCheck').checked)err='Please accept the Terms and Conditions.';
+  if(err){$('#regError').textContent=err;$('#regError').classList.remove('hide');return}
+  $('#regError').classList.add('hide');
+  $('#confirmError').classList.add('hide');
+  pendingRegistration={countryCode:CC,fullName:name,phone:international(phone,CC),localPhone:normPhone(phone,CC),nationalId:id,password:pw,pin,termsAccepted:true};
+  $('#confirmName').textContent=pendingRegistration.fullName;
+  $('#confirmCountry').textContent=c.flag+' '+c.name+' ('+c.cur+')';
+  $('#confirmPhone').textContent=pendingRegistration.localPhone+' · '+pendingRegistration.phone;
+  $('#confirmIdLabel').textContent=c.idLabel;
+  $('#confirmId').textContent=pendingRegistration.nationalId;
+  showEntry('confirm');
+};
+$('#editDetails').onclick=()=>{$('#confirmError').classList.add('hide');showEntry('register')};
+$('#confirmCreate').onclick=async()=>{
+  if(!pendingRegistration){showEntry('register');return}
+  const btn=$('#confirmCreate');
+  btn.disabled=true;
+  $('#confirmError').classList.add('hide');
+  try{
+    const res=await BEAST_API.auth.register({
+      countryCode:pendingRegistration.countryCode,
+      fullName:pendingRegistration.fullName,
+      phone:pendingRegistration.phone,
+      nationalId:pendingRegistration.nationalId,
+      password:pendingRegistration.password,
+      pin:pendingRegistration.pin,
+      termsAccepted:true
+    });
+    pendingRegistration=null;
+    ['regPhone','regId','regName','regPassword','regPassword2','regPin'].forEach(id=>{const e=$('#'+id);if(e)e.value=''});
+    $('#termsCheck').checked=false;
+    applyAuthenticatedSession(res);
+    await loadWalletOverview();
+    hideEntry();
+    notify('Account opened: '+(res.user&&res.user.beastId?res.user.beastId:'BEAST customer'));
+    toast('BEAST account created: '+(res.user&&res.user.beastId?res.user.beastId:'Success'));
+  }catch(err){
+    $('#confirmError').textContent=err&&err.message?err.message:'Unable to create account.';
+    $('#confirmError').classList.remove('hide');
+  }finally{
+    btn.disabled=false;
+  }
+};
+$('#loginNext').onclick=async()=>{
+  const countryCode=$('#loginCountry').value||CC;
+  const phoneInput=$('#loginPhone').value.trim();
+  const password=$('#loginPassword').value;
+  const c=COUNTRIES[countryCode]||C();
+  if(!c.phoneRe.test(normPhone(phoneInput,countryCode))||!password||password.length>128){
+    $('#loginError').textContent='Enter your registered country, valid phone number and password.';
+    $('#loginError').classList.remove('hide');
+    return;
+  }
+  const btn=$('#loginNext');
+  btn.disabled=true;
+  $('#loginError').classList.add('hide');
+  try{
+    const res=await BEAST_API.auth.login({
+      countryCode,
+      phone:international(phoneInput,countryCode),
+      password
+    });
+    $('#loginPassword').value='';
+    applyAuthenticatedSession(res);
+    await loadWalletOverview();
+    hideEntry();
+    toast('Welcome back, '+(res.user&&res.user.fullName?res.user.fullName:'Customer')+'.');
+  }catch(err){
+    $('#loginError').textContent=err&&err.message?err.message:'Login failed.';
+    $('#loginError').classList.remove('hide');
+  }finally{
+    btn.disabled=false;
+  }
+};
 // Balance
-$('#checkBalance').onclick=()=>{if($('#balId').value.trim()!==data.id||$('#balName').value.trim().toLowerCase()!==data.name.toLowerCase()||!verifyPin($('#balPin').value)){toast('Identity details did not match.');return}const wrap=$('#balanceSources');wrap.innerHTML='';data.sources.forEach(s=>{const e=document.createElement('div');e.className='balance-source';e.innerHTML='<div><b></b><small style="display:block;color:var(--muted)"></small></div><b></b>';e.querySelector('b').textContent=s.name;e.querySelector('small').textContent=s.number||'No linked account';e.querySelectorAll('b')[1].textContent=money(s.name==='BEAST Wallet'?data.balance:s.balance);wrap.append(e)});data.receiving.forEach(r=>{if(C().merchant.includes(r.name)){const e=document.createElement('div');e.className='balance-source';e.innerHTML='<div><b></b><small style="display:block;color:var(--muted)"></small></div><span class="pill"></span>';e.querySelector('b').textContent=r.name;e.querySelector('small').textContent=r.destination;e.querySelector('.pill').textContent=r.on?'ENABLED':'OFF';wrap.append(e)}});$('#balanceResult').classList.remove('hide')};
-// Send
-$('#verifyRecipient').onclick=()=>{const v=$('#recipient').value.trim();if(!validPhone(v)){recipientVerified=false;$('#recipientCard').classList.add('hide');toast('Enter a valid phone number, account, or BEAST ID.');return}recipientVerified=true;$('#recipientName').textContent=v.toUpperCase().startsWith('BEAST-')?(v.toUpperCase()==data.beastId?data.name:'BEAST Demo Recipient'):'Demo Recipient';$('#recipientId').textContent=v;$('#recipientCard').classList.remove('hide');toast('Demo recipient verified. No live identity lookup occurred.')};function sendDestVal(){return isBeastId($('#recipient').value)?'BEAST Wallet':$('#sendDest').value}
-function paintSend(){const bid=isBeastId($('#recipient').value),sd=$('#sendDest');if(bid)sd.value='BEAST Wallet';sd.disabled=bid;$('#sendDestHint').textContent=bid?'BEAST ID found: the money goes to their BEAST Wallet.':'Choose where this person receives the money.';const q=quote($('#sendSource').value,sendDestVal(),$('#sendAmount').value);$('#sendCostAmount').textContent=money(q.n);$('#sendFee').textContent=money(q.fee);$('#sendTotal').textContent=money(q.n+q.fee);$('#sendSplit').innerHTML=splitHTML(q)}
-['sendAmount','sendSource','sendDest','recipient'].forEach(id=>{$('#'+id).addEventListener('input',paintSend);$('#'+id).addEventListener('change',paintSend)});
-$('#recipient').addEventListener('input',()=>{recipientVerified=false;$('#recipientCard').classList.add('hide')});
-$('#sendAuthorize').onclick=()=>{const rec=$('#recipient').value.trim(),src=$('#sendSource').value,q=quote(src,sendDestVal(),$('#sendAmount').value);if(!recipientVerified)return toast('Verify the recipient first.');if(q.n<=0)return toast('Enter a valid amount.');if(overLimit(q.n))return;if(isBeastId(rec)&&rec.toUpperCase()===data.beastId)return toast('You cannot send money to your own BEAST ID.');if(!verifyPin($('#sendPin').value))return toast('Incorrect demo PIN.');if(!deductSource(src,q.n+q.fee))return toast('Insufficient demo balance in selected source.');data.savings=roundFee((data.savings||0)+q.savings);addTx('Send',q.n,'-','Money sent to '+rec,src,$('#recipientName').textContent,q.fee,q.provider,{beastFee:q.beast,saved:q.savings,model:q.model});save();toast(q.savings?'Demo transfer recorded. '+money(q.savings)+' saved for you.':'Demo transfer recorded; no money moved.');$('#sendPin').value='';showPage('history')};
+$('#checkBalance').onclick=async()=>{
+  const enteredName=$('#balName').value.trim();
+  const pin=$('#balPin').value.trim();
+  if(enteredName&&enteredName.toLowerCase()!==data.name.toLowerCase()){toast('Name does not match your registered account.');return}
+  if(!/^\d{4,6}$/.test(pin)){toast('Enter your 4–6 digit transaction PIN.');return}
+  const btn=$('#checkBalance');
+  btn.disabled=true;
+  try{
+    await BEAST_API.auth.verifyPin(pin);
+    const me=await BEAST_API.auth.me();
+    applyAuthenticatedSession(me);
+    await loadWalletOverview();
+    const wrap=$('#balanceSources');
+    wrap.innerHTML='';
+    (me.wallets||[]).forEach(w=>{
+      const e=document.createElement('div');
+      e.className='balance-source';
+      e.innerHTML='<div><b></b><small style="display:block;color:var(--muted)"></small></div><b></b>';
+      e.querySelector('b').textContent='BEAST Wallet ('+w.currencyCode+')';
+      e.querySelector('small').textContent=(me.user&&me.user.beastId?me.user.beastId:'—')+' · Status: '+w.status;
+      e.querySelectorAll('b')[1].textContent=fmtCur(w.balance,w.currencyCode,w.minorUnitExponent);
+      wrap.append(e);
+    });
+    $('#balPin').value='';
+    $('#balanceResult').classList.remove('hide');
+  }catch(err){
+    toast(err&&err.message?err.message:'PIN verification failed.');
+  }finally{
+    btn.disabled=false;
+  }
+};
+// Send (Phase 2 simulated P2P ledger transfers)
+function sendDestVal(){return 'BEAST Wallet'}
+function parseValidAmountStr(raw,exp){
+  const s=String(raw||'').trim();
+  if(!s)return null;
+  const re=exp===0?/^\d+$/:new RegExp('^\\d+(?:\\.\\d{1,'+exp+'})?$');
+  if(!re.test(s))return null;
+  const n=Number(s);
+  return Number.isFinite(n)&&n>0?s:null;
+}
+function paintSend(){
+  const sd=$('#sendDest');if(sd){sd.value='BEAST Wallet';sd.disabled=true}
+  $('#sendDestHint').textContent='Phase 2 routes verified same-currency transfers directly between BEAST Wallets (0.00 test fee).';
+  const exp=data.minorUnitExponent;
+  $('#sendAmtHint').textContent=exp===0?(C().cur+' uses whole numbers only (0 decimals).'):('Up to '+exp+' decimal places · Available: '+money(data.balance));
+  const rawAmt=String($('#sendAmount').value||'').trim();
+  const n=Number(rawAmt);
+  const validNum=Number.isFinite(n)&&n>0?n:0;
+  $('#sendCostAmount').textContent=money(validNum);
+  $('#sendFee').textContent=money(0);
+  $('#sendTotal').textContent=money(validNum);
+  $('#sendSplit').innerHTML=validNum?'<div class="split"><div><b>BEAST Phase 2 Simulated P2P</b> · Same-currency wallet transfer</div><div>Provider / platform test fee: <b>'+money(0)+'</b></div></div>':'';
+  renderControlBanners();
+}
+$('#verifyRecipient').onclick=async()=>{
+  const q=$('#recipient').value.trim();
+  if(!q){toast('Enter a recipient BEAST ID or phone number.');return}
+  const btn=$('#verifyRecipient');btn.disabled=true;
+  $('#sendError').classList.add('hide');
+  try{
+    const res=await BEAST_API.wallet.recipient(q);
+    verifiedRecipient=res.recipient;recipientVerified=true;
+    $('#recipientName').textContent=verifiedRecipient.displayName||'Verified BEAST Customer';
+    $('#recipientId').textContent=verifiedRecipient.beastId+' · '+verifiedRecipient.countryCode+' · '+verifiedRecipient.currencyCode;
+    $('#recipientCard').classList.remove('hide');
+    toast('Recipient verified: '+verifiedRecipient.beastId);
+  }catch(err){
+    recipientVerified=false;verifiedRecipient=null;$('#recipientCard').classList.add('hide');
+    $('#sendError').textContent=err&&err.message?err.message:'Recipient lookup failed.';
+    $('#sendError').classList.remove('hide');
+  }finally{btn.disabled=false}
+};
+['sendAmount','sendNote'].forEach(id=>$('#'+id).addEventListener('input',()=>{pendingTransferAttempt=null;$('#sendError').classList.add('hide');paintSend()}));
+['sendSource','sendDest'].forEach(id=>$('#'+id).addEventListener('change',paintSend));
+$('#recipient').addEventListener('input',()=>{recipientVerified=false;verifiedRecipient=null;pendingTransferAttempt=null;$('#recipientCard').classList.add('hide');$('#sendError').classList.add('hide');paintSend()});
+let pendingSendPayload=null;
+$('#sendAuthorize').onclick=()=>{
+  $('#sendError').classList.add('hide');
+  const showSendErr=msg=>{$('#sendError').textContent=msg;$('#sendError').classList.remove('hide')};
+  if(data.controls&&(data.controls.pauseTransfers||data.controls.emergencyLockdown))return showSendErr('Transfers are paused by BEAST emergency controls.');
+  if(data.walletStatus==='frozen')return showSendErr('Your wallet is currently frozen. Contact BEAST Support.');
+  const q=$('#recipient').value.trim();
+  if(!q)return showSendErr('Enter a recipient BEAST ID or registered phone number.');
+  const amtStr=parseValidAmountStr($('#sendAmount').value,data.minorUnitExponent);
+  if(!amtStr)return showSendErr(data.minorUnitExponent===0?'Enter a whole positive amount (no decimals for '+C().cur+').':'Enter a valid positive amount with up to '+data.minorUnitExponent+' decimal places.');
+  if(Number(amtStr)>data.balance)return showSendErr('Insufficient simulated wallet balance ('+money(data.balance)+' available).');
+  const pin=$('#sendPin').value.trim();
+  if(!/^\d{4,6}$/.test(pin))return showSendErr('Enter your 4–6 digit transaction PIN.');
+  const note=$('#sendNote').value.trim();
+  const sig=[q.toUpperCase(),amtStr,note].join('|');
+  if(!pendingTransferAttempt||pendingTransferAttempt.sig!==sig){
+    pendingTransferAttempt={sig,key:BEAST_API.makeIdempotencyKey('p2p')};
+  }
+  pendingSendPayload={recipientQuery:q,amount:amtStr,pin,note,idempotencyKey:pendingTransferAttempt.key};
+  const box=$('#sendConfirmDetails');box.innerHTML='';
+  const targetLabel=verifiedRecipient?(verifiedRecipient.displayName+' ('+verifiedRecipient.beastId+')'):q;
+  [['From',data.beastId+' ('+C().cur+')'],['To',targetLabel],['Amount',money(Number(amtStr))],['Fee',money(0)+' (Phase 2 test P2P)'],['Total debited',money(Number(amtStr))],['Note',note||'—']].forEach(([k,v])=>{
+    const d=document.createElement('div');d.className='balance-source';const s=document.createElement('span');s.textContent=k;const b=document.createElement('b');b.style.textAlign='right';b.textContent=v;d.append(s,b);box.append(d);
+  });
+  $('#sendConfirmOverlay').classList.add('show');
+};
+$('#sendConfirmCancel').onclick=()=>{$('#sendConfirmOverlay').classList.remove('show');pendingSendPayload=null};
+$('#sendConfirmSubmit').onclick=async()=>{
+  if(!pendingSendPayload)return;
+  const btn=$('#sendConfirmSubmit');btn.disabled=true;
+  try{
+    const res=await BEAST_API.wallet.transfer({
+      recipientQuery:pendingSendPayload.recipientQuery,
+      amount:pendingSendPayload.amount,
+      pin:pendingSendPayload.pin,
+      note:pendingSendPayload.note
+    },pendingSendPayload.idempotencyKey);
+    $('#sendConfirmOverlay').classList.remove('show');
+    $('#sendPin').value='';$('#sendAmount').value='';$('#sendNote').value='';
+    pendingSendPayload=null;pendingTransferAttempt=null;
+    await loadWalletOverview();
+    if(res&&res.receipt){openReceiptOverlay(res.receipt);notify('Sent '+money(Number(res.receipt.amount))+' to '+res.receipt.recipientBeastId+' ('+res.receipt.reference+')')}
+    toast(res&&res.idempotentReplay?'Transfer receipt restored (idempotent replay).':'Simulated transfer completed.');
+  }catch(err){
+    $('#sendConfirmOverlay').classList.remove('show');
+    $('#sendPin').value='';
+    pendingSendPayload=null;
+    $('#sendError').textContent=err&&err.message?err.message:'Transfer failed.';
+    $('#sendError').classList.remove('hide');
+    toast(err&&err.message?err.message:'Transfer failed.');
+  }finally{btn.disabled=false}
+};
+$$('[data-histfilter]').forEach(b=>b.addEventListener('click',()=>loadTransactionsList(b.dataset.histfilter)));
+$('#refreshHistory')?.addEventListener('click',()=>loadTransactionsList(historyFilter));
+$('#homeRefreshBtn')?.addEventListener('click',async()=>{await loadWalletOverview();toast('Wallet refreshed.')});
+$('#refreshStatements')?.addEventListener('click',async()=>{await loadWalletOverview();renderStatements();toast('Statements refreshed.')});
+$('#receiptCloseBtn')?.addEventListener('click',()=>$('#txReceiptOverlay').classList.remove('show'));
+$('#receiptCopyBtn')?.addEventListener('click',()=>{const r=$('#receiptCopyBtn').dataset.ref;if(r&&navigator.clipboard){navigator.clipboard.writeText(r).then(()=>toast('Copied '+r)).catch(()=>toast(r))}else if(r)toast(r)});
 // Bulk send
 $('#addBulkLine').onclick=()=>{$('#bulkText').value+=($('#bulkText').value.trim()?'\n':'')+C().phoneEx+',100';$('#bulkText').focus()};
 function paintBulk(){const src=$('#bulkSource').value,p=$('#bulkPreview');p.innerHTML='';let sum=0,fee=0,sav=0,bst=0,prov=0;
@@ -430,26 +827,58 @@ function paintBulk(){const src=$('#bulkSource').value,p=$('#bulkPreview');p.inne
  $('#bulkFee').textContent=money(fee);$('#bulkTotal').textContent=bulkRows.length+' recipients · '+money(sum+fee)+' total';
  $('#bulkSplit').innerHTML=bulkRows.length?'<div class="split"><div>BEAST keeps: <b>'+money(bst)+'</b></div><div>Providers get: <b>'+money(prov)+'</b></div>'+(sav?'<div>Saved for you (withdraw monthly): <b>'+money(sav)+'</b></div>':'')+'</div>':''}
 $('#clearBulk').onclick=()=>{$('#bulkText').value='';bulkRows=[];paintBulk()};
-$('#parseBulk').onclick=()=>{const lines=$('#bulkText').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length>500)return toast('Maximum 500 recipients per batch.');bulkRows=[];const errors=[];lines.forEach((line,i)=>{const parts=line.split(',').map(x=>x.trim());if(parts.length!==2||!validPhone(parts[0])||!Number.isFinite(Number(parts[1]))||Number(parts[1])<=0){errors.push('Line '+(i+1)+' needs a valid recipient,amount.');return}if(isBeastId(parts[0])&&parts[0].toUpperCase()===data.beastId){errors.push('Line '+(i+1)+': you cannot send to your own BEAST ID.');return}bulkRows.push({recipient:parts[0],amount:Number(parts[1]),name:isBeastId(parts[0])?'BEAST Demo Recipient':'Demo Recipient'})});paintBulk();if(errors.length)toast(errors.slice(0,2).join(' '));else toast(bulkRows.length+' recipient(s) parsed. Each has its own fee.')};
+$('#parseBulk').onclick=()=>{const lines=$('#bulkText').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length>500)return toast('Maximum 500 recipients per batch.');bulkRows=[];const errors=[];lines.forEach((line,i)=>{const parts=line.split(',').map(x=>x.trim());if(parts.length!==2||!validPhone(parts[0])||!Number.isFinite(Number(parts[1]))||Number(parts[1])<=0){errors.push('Line '+(i+1)+' needs a valid recipient,amount.');return}if(isBeastId(parts[0])&&parts[0].toUpperCase()===data.beastId){errors.push('Line '+(i+1)+': you cannot send to your own BEAST ID.');return}bulkRows.push({recipient:parts[0],amount:Number(parts[1]),name:isBeastId(parts[0])?'BEAST Wallet Recipient':'Recipient'})});paintBulk();if(errors.length)toast(errors.slice(0,2).join(' '));else toast(bulkRows.length+' recipient(s) parsed. Each has its own fee.')};
 ['bulkSource','bulkDest'].forEach(id=>$('#'+id).addEventListener('change',paintBulk));
-$('#sendBulk').onclick=()=>{if(!bulkRows.length)return toast('Parse the list first.');if(!verifyPin($('#bulkPin').value))return toast('Incorrect demo PIN.');if(bulkRows.some(r=>overLimit(r.amount)))return;paintBulk();const src=$('#bulkSource').value,total=bulkRows.reduce((a,r)=>a+r.amount+r.q.fee,0);if(!deductSource(src,total))return toast('Insufficient demo source balance. Batch stopped before sending.');bulkRows.forEach(r=>{data.savings=roundFee((data.savings||0)+r.q.savings);addTx('Bulk Send',r.amount,'-','Bulk recipient '+r.recipient,src,r.name,r.q.fee,r.q.provider,{beastFee:r.q.beast,saved:r.q.savings,model:r.q.model})});save();toast('Demo batch recorded for '+bulkRows.length+' recipient(s); no money moved.');$('#bulkPin').value='';bulkRows=[];paintBulk();showPage('history')};
+$('#sendBulk').onclick=()=>moneyRailBlocked('Bulk send');
 // Receive tabs
-$$('[data-receivetab]').forEach(b=>b.onclick=()=>{ $$('[data-receivetab]').forEach(x=>x.classList.toggle('active',x===b));$$('.receive-panel').forEach(x=>x.classList.add('hide'));$('#receive-'+b.dataset.receivetab).classList.remove('hide')});function buyerTab(t){$$('[data-buyertab]').forEach(x=>x.classList.toggle('active',x.dataset.buyertab===t));['login','account','pay'].forEach(x=>$('#buyer-'+x).classList.toggle('hide',x!==t))}$$('[data-buyertab]').forEach(b=>b.onclick=()=>buyerTab(b.dataset.buyertab));$('#buyerLogin').onclick=()=>{if(!$('#buyerName').value.trim()||!validPhone($('#buyerPhone').value.trim())||!$('#buyerId').value.trim()||!$('#buyerPassword').value||!$('#buyerPin').value)return toast('Complete the buyer demo login fields.');$('#buyerSignedName').textContent=$('#buyerName').value.trim();const a=$('#buyerAccounts');a.innerHTML='';C().sources.map(([n,k])=>({mobile:'📱',wallet:'🐾',bank:'🏦',card:'💳'}[k])+'|'+(k==='bank'?'Bank Account':n)+'|'+({mobile:'Balance hidden',wallet:'BEAST Wallet',bank:C().bank.replace(/ •••• .*/,'')+' •••• linked bank account',card:'Visa •••• 4321 linked card'}[k])).forEach((line,i)=>{const [icon,name,desc]=line.split('|');const e=document.createElement('button');e.className='item';e.style.color='var(--text)';e.style.textAlign='left';e.innerHTML='<span style="font-size:24px"></span><div class="grow"><b></b><small></small></div><span class="pill">SELECT</span>';e.querySelector('span').textContent=icon;e.querySelector('b').textContent=name;e.querySelector('small').textContent=desc;e.onclick=()=>{buyerAccount=name;$$('#buyerAccounts .item').forEach(x=>x.style.borderColor='var(--line)');e.style.borderColor='var(--green)';$('#buyerAccountContinue').disabled=false};a.append(e)});buyerTab('account')};$('#buyerAccountContinue').onclick=()=>{if(!buyerAccount)return toast('Choose an account.');$('#buyerChosenAccount').value=buyerAccount;buyerTab('pay')};function paintBuyer(){const q=quote(buyerAccount||C().sources[0][0],$('#payTo').value,$('#buyerPayAmount').value);$('#buyerPayCost').textContent=q.n?money(q.n)+' amount + '+money(q.fee)+' fee paid by the buyer.':'Enter an amount to calculate the buyer cost.';$('#buyerSplit').innerHTML=splitHTML(q,'the buyer')}
+$$('[data-receivetab]').forEach(b=>b.onclick=()=>{ $$('[data-receivetab]').forEach(x=>x.classList.toggle('active',x===b));$$('.receive-panel').forEach(x=>x.classList.add('hide'));$('#receive-'+b.dataset.receivetab).classList.remove('hide')});function buyerTab(t){$$('[data-buyertab]').forEach(x=>x.classList.toggle('active',x.dataset.buyertab===t));['login','account','pay'].forEach(x=>$('#buyer-'+x).classList.toggle('hide',x!==t))}$$('[data-buyertab]').forEach(b=>b.onclick=()=>buyerTab(b.dataset.buyertab));$('#buyerLogin').onclick=()=>moneyRailBlocked('Buyer payment');$('#buyerAccountContinue').onclick=()=>{if(!buyerAccount)return toast('Choose an account.');$('#buyerChosenAccount').value=buyerAccount;buyerTab('pay')};function paintBuyer(){const q=quote(buyerAccount||C().sources[0][0],$('#payTo').value,$('#buyerPayAmount').value);$('#buyerPayCost').textContent=q.n?money(q.n)+' amount + '+money(q.fee)+' fee paid by the buyer.':'Enter an amount to calculate the buyer cost.';$('#buyerSplit').innerHTML=splitHTML(q,'the buyer')}
 ['buyerPayAmount','payTo'].forEach(id=>{$('#'+id).addEventListener('input',paintBuyer);$('#'+id).addEventListener('change',paintBuyer)});
-$('#buyerPayAuthorize').onclick=()=>{const q=quote(buyerAccount,$('#payTo').value,$('#buyerPayAmount').value),n=q.n;if(!buyerAccount||n<=0)return toast('Choose account and enter amount.');if($('#buyerPayPin').value!==$('#buyerPin').value)return toast('Buyer PIN did not match.');addTx('Buyer Payment',n,'+','Buyer payment from '+$('#buyerSignedName').textContent+' via '+buyerAccount,buyerAccount,data.name,q.fee,q.provider,{beastFee:q.beast,saved:0,model:q.model});data.balance+=n;const wallet=data.sources.find(s=>s.name==='BEAST Wallet');if(wallet)wallet.balance=data.balance;save();toast('Demo buyer payment recorded; no money moved.');buyerTab('login');showPage('history')};
-$('#transferGo').onclick=()=>{const from=$('#transferFrom').value,to=$('#transferTo').value,n=Number($('#transferAmount').value);if(from===to)return toast('Choose two different accounts.');if(n<=0)return toast('Enter a valid amount.');if(from==='BEAST Wallet'&&data.balance<n)return toast('Insufficient BEAST demo balance.');if(from==='BEAST Wallet')data.balance-=n;if(to==='BEAST Wallet')data.balance+=n;addTx('Account Transfer',n, to==='BEAST Wallet'?'+':'-',from+' to '+to,from,to,0,0);$('#transferMessage').innerHTML='<div class="notice ok">Demo transfer recorded. No provider transaction occurred.</div>';save()};$('#verifyAgentCustomer').onclick=()=>{agentVerified=!!($('#agentNumber').value.trim()&&validPhone($('#agentCustomerPhone').value.trim())&&$('#agentCustomerId').value.trim());$('#agentMessage').innerHTML='<div class="notice '+(agentVerified?'ok':'bad')+'">'+(agentVerified?'Demo agent and customer fields accepted.':'Complete agent, customer phone and National ID.')+'</div>'};$('#agentAuthorize').onclick=()=>{const n=Number($('#agentAmount').value);if(!agentVerified)return toast('Verify agent and customer first.');if(n<=0)return toast('Enter a valid amount.');data.balance+=n;const w=data.sources.find(s=>s.name==='BEAST Wallet');if(w)w.balance=data.balance;addTx('Agent Deposit',n,'+','Agent cash deposit','Agent',data.name,0,0);save();toast('Demo agent deposit recorded.');showPage('history')};
+$('#buyerPayAuthorize').onclick=()=>moneyRailBlocked('Buyer payment');
+$('#transferGo').onclick=()=>moneyRailBlocked('Account transfer');
+$('#verifyAgentCustomer').onclick=()=>{agentVerified=!!($('#agentNumber').value.trim()&&validPhone($('#agentCustomerPhone').value.trim())&&$('#agentCustomerId').value.trim());$('#agentMessage').innerHTML='<div class="notice '+(agentVerified?'ok':'bad')+'">'+(agentVerified?'Format accepted (live agent deposits activate in Phase 4).':'Complete agent, customer phone and National ID.')+'</div>'};
+$('#agentAuthorize').onclick=()=>moneyRailBlocked('Agent deposit');
 // Withdraw
-$('#verifyWithdrawAgent').onclick=()=>{withdrawAgentVerified=!!$('#withdrawAgent').value.trim();$('#withdrawAgentStatus').textContent=withdrawAgentVerified?'Demo accepts this agent ID; real agents require provider verification.':'Enter an agent ID or code.';$('#withdrawAgentStatus').style.color=withdrawAgentVerified?'var(--green)':'var(--red)'};function paintWithdraw(){const q=quote($('#withdrawSource').value,'Agent cash',$('#withdrawAmount').value);$('#withdrawCost').textContent=money(q.n);$('#withdrawFee').textContent=money(q.fee);$('#withdrawSplit').innerHTML=splitHTML(q)}
+$('#verifyWithdrawAgent').onclick=()=>{withdrawAgentVerified=!!$('#withdrawAgent').value.trim();$('#withdrawAgentStatus').textContent=withdrawAgentVerified?'Format accepted (live agent lookup activates in Phase 4).':'Enter an agent ID or code.';$('#withdrawAgentStatus').style.color=withdrawAgentVerified?'var(--green)':'var(--red)'};function paintWithdraw(){const q=quote($('#withdrawSource').value,'Agent cash',$('#withdrawAmount').value);$('#withdrawCost').textContent=money(q.n);$('#withdrawFee').textContent=money(q.fee);$('#withdrawSplit').innerHTML=splitHTML(q)}
 ['withdrawAmount','withdrawSource'].forEach(id=>{$('#'+id).addEventListener('input',paintWithdraw);$('#'+id).addEventListener('change',paintWithdraw)});
-$('#withdrawAuthorize').onclick=()=>{const src=$('#withdrawSource').value,q=quote(src,'Agent cash',$('#withdrawAmount').value);if(!withdrawAgentVerified)return toast('Verify the agent first.');if(q.n<=0)return toast('Enter a valid amount.');if(overLimit(q.n))return;if(!verifyPin($('#withdrawPin').value))return toast('Incorrect demo PIN.');if(!deductSource(src,q.n+q.fee))return toast('Insufficient demo source balance.');addTx('Withdraw',q.n,'-','Agent cash withdrawal',src,$('#withdrawAgent').value,q.fee,q.provider,{beastFee:q.beast,saved:0,model:q.model});save();toast('Demo withdrawal recorded; no cash was dispensed.');showPage('history')};
+$('#withdrawAuthorize').onclick=()=>moneyRailBlocked('Agent withdrawal');
 // Lipa Na dynamic destination
 function lipaFields(){const type=$('#lipaType').value,wrap=$('#lipaDestinationFields');const lt=C().lipa.find(x=>x.v===type)||C().lipa[0];wrap.innerHTML='';lt.f.forEach(([label,ph],i)=>{const d=document.createElement('div');d.className='field';const l=document.createElement('label');l.textContent=label;const inp=document.createElement('input');inp.id='lipaDest'+i;inp.placeholder=ph;d.append(l,inp);wrap.append(d)});lipaVerified=false;$('#lipaVerified').classList.add('hide')};$('#lipaType').onchange=lipaFields;lipaFields();const lipaTo=()=>$('#lipaType').value==='beast'?'BEAST Wallet':'Merchant';
 function paintLipa(){const q=quote($('#lipaMethod').value,lipaTo(),$('#lipaAmount').value);$('#lipaCost').textContent=money(q.n);$('#lipaFee').textContent=money(q.fee);$('#lipaTotal').textContent=money(q.n+q.fee);$('#lipaSplit').innerHTML=splitHTML(q)}
 ['lipaAmount','lipaMethod','lipaType'].forEach(id=>{$('#'+id).addEventListener('input',paintLipa);$('#'+id).addEventListener('change',paintLipa)});
-$('#verifyLipa').onclick=()=>{const v=$('#lipaDest0')?.value.trim();lipaVerified=!!v&&(/^[A-Za-z0-9+.-]{3,40}$/.test(v));if(lipaVerified){$('#lipaBusinessName').textContent=$('#lipaType').value==='beast'?'BEAST Demo Recipient':'Demo Business / Destination';$('#lipaVerified').classList.remove('hide');toast('Destination accepted for demo only.')}else toast('Enter a valid destination. No live lookup was performed.')};
-$('#lipaAuthorize').onclick=()=>{const src=$('#lipaMethod').value,q=quote(src,lipaTo(),$('#lipaAmount').value),dest=$('#lipaDest0')?.value.trim()||'';if(!lipaVerified)return toast('Verify destination first.');if(q.n<=0)return toast('Enter a valid amount.');if(overLimit(q.n))return;if($('#lipaType').value==='beast'&&dest.toUpperCase()===data.beastId)return toast('You cannot pay your own BEAST ID.');if(!verifyPin($('#lipaPin').value))return toast('Incorrect demo PIN.');if(!deductSource(src,q.n+q.fee))return toast('Insufficient demo balance.');data.savings=roundFee((data.savings||0)+q.savings);addTx('Lipa Na',q.n,'-','Business payment to '+(dest||'destination'),src,$('#lipaBusinessName').textContent,q.fee,q.provider,{beastFee:q.beast,saved:q.savings,model:q.model});save();toast('Demo payment recorded; no money moved.');showPage('history')};
+$('#verifyLipa').onclick=()=>{const v=$('#lipaDest0')?.value.trim();lipaVerified=!!v&&(/^[A-Za-z0-9+.-]{3,40}$/.test(v));if(lipaVerified){$('#lipaBusinessName').textContent='Format checked (live merchant lookup activates in Phase 4)';$('#lipaVerified').classList.remove('hide');toast('Destination format checked.')}else toast('Enter a valid destination.')};
+$('#lipaAuthorize').onclick=()=>moneyRailBlocked('Lipa Na payment');
 // Settings
-$('#saveReceiveMethod').onclick=()=>{const name=$('#receiveMethod').value,dest=$('#receiveDestination').value.trim();if(name!=='BEAST Wallet'&&!dest)return toast('Enter the destination for this receiving method.');let r=data.receiving.find(x=>x.name===name);if(!r){r={name,destination:dest,on:true};data.receiving.push(r)}else{r.destination=name==='BEAST Wallet'?data.beastId:dest;r.on=true}save();renderSettings();toast('Receiving method saved in this browser.')};$('#saveSource').onclick=()=>{const name=$('#sourceType').value,number=$('#sourceNumber').value.trim(),balance=Number($('#sourceBalance').value)||0;let s=data.sources.find(x=>x.name===name);if(s){s.number=number;s.balance=balance}else data.sources.push({name,number,balance});if(name==='BEAST Wallet')data.balance=balance;save();renderSettings();renderProfile();toast('Demo payment source saved.')};$('#changePin').onclick=()=>{if($('#currentPin').value!==data.pin)return toast('Current PIN is incorrect.');if(!/^\d{4,6}$/.test($('#newPin').value)||$('#newPin').value!==$('#confirmPin').value)return toast('New PIN must be 4–6 digits and match confirmation.');data.pin=$('#newPin').value;save();['currentPin','newPin','confirmPin'].forEach(id=>$('#'+id).value='');toast('Demo PIN changed locally. Production must use backend-secured hashing.')};$('#changePassword').onclick=()=>{if($('#currentPassword').value!==data.password)return toast('Current password is incorrect.');if($('#newPassword').value.length<6||$('#newPassword').value!==$('#confirmPassword').value)return toast('New password must be at least 6 characters and match.');data.password=$('#newPassword').value;save();['currentPassword','newPassword','confirmPassword'].forEach(id=>$('#'+id).value='');toast('Demo password changed locally. Production must use backend-secured hashing.')};$('#darkMode').onclick=()=>{document.documentElement.style.setProperty('--bg','#050907');document.documentElement.style.setProperty('--panel','#0b1512');toast('Dark mode enabled.')};$('#lightMode').onclick=()=>{document.documentElement.style.setProperty('--bg','#e9f3ee');document.documentElement.style.setProperty('--panel','#ffffff');document.documentElement.style.setProperty('--panel2','#f4faf6');document.documentElement.style.setProperty('--text','#10231a');document.documentElement.style.setProperty('--muted','#536c60');$$('.card').forEach(c=>c.style.color='#10231a');toast('Light preview enabled. Reload restores the dark theme.')};$('#alertsToggle').onchange=()=>toast('Transaction alerts '+($('#alertsToggle').checked?'enabled':'disabled')+' in this preview.');$('#visibilityToggle').onchange=()=>toast('Screen visibility preview updated.');$('#bioBtn').onclick=()=>toast('Biometric authentication is a future integration placeholder.');$('#resetDemo').onclick=()=>{if(confirm('Reset all local BEAST demo data?')){localStorage.removeItem('beastMoneyDemo');data=defaultData();save();applyCountryUI();toast('Demo data reset.');showEntry('register')}};
+$('#saveReceiveMethod').onclick=()=>{const name=$('#receiveMethod').value,dest=$('#receiveDestination').value.trim();if(name!=='BEAST Wallet'&&!dest)return toast('Enter the destination for this receiving method.');let r=data.receiving.find(x=>x.name===name);if(!r){r={name,destination:dest,on:true};data.receiving.push(r)}else{r.destination=name==='BEAST Wallet'?data.beastId:dest;r.on=true}renderSettings();toast('Preview receiving method updated.')};
+$('#saveSource').onclick=()=>toast('External payment source linking activates in Phase 4. Your BEAST Wallet is database-backed.');
+$('#changePin').onclick=async()=>{
+  const currentPin=$('#currentPin').value.trim(),newPin=$('#newPin').value.trim(),confirmPin=$('#confirmPin').value.trim();
+  if(!/^\d{4,6}$/.test(currentPin)||!/^\d{4,6}$/.test(newPin))return toast('Current and new PIN must each be 4–6 digits.');
+  if(newPin!==confirmPin)return toast('New PIN confirmation does not match.');
+  const btn=$('#changePin');btn.disabled=true;
+  try{
+    const res=await BEAST_API.auth.changePin({currentPin,newPin});
+    ['currentPin','newPin','confirmPin'].forEach(id=>$('#'+id).value='');
+    toast(res.message||'Transaction PIN updated.');
+  }catch(err){toast(err&&err.message?err.message:'Could not update PIN.')}finally{btn.disabled=false}
+};
+$('#changePassword').onclick=async()=>{
+  const currentPassword=$('#currentPassword').value,newPassword=$('#newPassword').value,confirmPassword=$('#confirmPassword').value;
+  if(!currentPassword)return toast('Enter your current password.');
+  if(newPassword.length<10||newPassword.length>128)return toast('New password must contain 10–128 characters.');
+  if(newPassword!==confirmPassword)return toast('New password confirmation does not match.');
+  const btn=$('#changePassword');btn.disabled=true;
+  try{
+    const res=await BEAST_API.auth.changePassword({currentPassword,newPassword});
+    ['currentPassword','newPassword','confirmPassword'].forEach(id=>$('#'+id).value='');
+    toast(res.message||'Password updated.');
+  }catch(err){toast(err&&err.message?err.message:'Could not update password.')}finally{btn.disabled=false}
+};
+$('#darkMode').onclick=()=>{document.documentElement.style.setProperty('--bg','#050907');document.documentElement.style.setProperty('--panel','#0b1512');toast('Dark mode enabled.')};
+$('#lightMode').onclick=()=>{document.documentElement.style.setProperty('--bg','#e9f3ee');document.documentElement.style.setProperty('--panel','#ffffff');document.documentElement.style.setProperty('--panel2','#f4faf6');document.documentElement.style.setProperty('--text','#10231a');document.documentElement.style.setProperty('--muted','#536c60');$$('.card').forEach(c=>c.style.color='#10231a');toast('Light preview enabled. Reload restores the dark theme.')};
+$('#alertsToggle').onchange=()=>toast('Transaction alerts '+($('#alertsToggle').checked?'enabled':'disabled')+' in this preview.');
+$('#visibilityToggle').onchange=()=>toast('Screen visibility preview updated.');
+$('#bioBtn').onclick=()=>toast('Biometric authentication is a future integration placeholder.');
+$('#resetDemo').onclick=()=>{if(confirm('Clear local Business & Agent prototype caches in this browser? Your database customer account is not affected.')){try{localStorage.removeItem('beastBusinessDashboard');localStorage.removeItem('beastAgentDemo');localStorage.removeItem('beastMoneyDemo')}catch(e){}bizData={businesses:[]};ag={on:false,p:null,float:0,cash:0,comm:0,reqs:[],hist:[]};bizRenderRegistered();agRender();toast('Local prototype caches cleared.')}};
 
 function marketEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function marketDate(v){return new Date(v).toLocaleDateString('en-KE',{day:'numeric',month:'short',year:'numeric'})}
@@ -532,7 +961,7 @@ const agMin=()=>Math.ceil(50*C().rate),agMax=()=>Math.floor(250000*C().rate);
 function agWdFee(n){const a=n/C().rate;if(a<50||a>250000)return null;for(const t of AG_WD){if(a<=t[0])return roundFee(t[1]*C().rate)}return null}
 const agLinked=()=>typeof BeastBridge!=='undefined'&&BeastBridge.cfg&&!!BeastBridge.cfg.server&&(BeastBridge.cfg.mode==='live'||BeastBridge.cfg.mode==='both');
 const agRef=()=>'AGT-'+Date.now().toString(36).toUpperCase()+agDig(3);
-const agCredit=a=>{data.balance=roundFee(data.balance+a);const s=data.sources.find(x=>x.name==='BEAST Wallet');if(s)s.balance=data.balance};
+const agCredit=()=>{};
 const agHist=(type,customer,amount,fee,comm,ref)=>{ag.hist.unshift({ref,type,customer,amount,fee,comm,t:Date.now()});if(ag.hist.length>60)ag.hist.pop()};
 
 /* ---- the actions (each returns an error message, or '' when done) ---- */
@@ -550,27 +979,25 @@ function agApply(id,ok,credit,fee){const r=ag.reqs.find(x=>x.id===id);if(!r||r.a
   else r.status='Rejected';r.applied=true;agSave()}
 function agDoDeposit(phone,amount,own){const amt=Number(amount);
   if(!ag.on)return 'Register as an agent first.';
-  if(!Number.isInteger(amt)||amt<agMin()||amt>agMax())return 'Enter a whole amount from '+agM(agMin())+' to '+agM(agMax())+'.';
-  if(!own&&!C().phoneRe.test(String(phone).trim()))return 'Enter the customer phone number correctly.';
+  if(own)return 'Wallet-linked agent deposits activate in Phase 4. Uncheck "this app\'s wallet" to test agent float demo.';
+  if(!Number.isInteger(amt)||amt<agMin()||amt>agMax())return 'Enter a whole amount from '+agM(agMin())+' to '+agMax()+' ('+agM(agMax())+').';
+  if(!C().phoneRe.test(String(phone).trim()))return 'Enter the customer phone number correctly.';
   if(ag.float<amt)return 'Not enough float. Top up your agent wallet first.';
   const ref=agRef();ag.float=roundFee(ag.float-amt);ag.cash=roundFee(ag.cash+amt);
-  if(own){agCredit(amt);addTx('Deposit',amt,'+','Cash deposit at agent '+ag.p.agentNo,'Agent '+ag.p.agentNo,'BEAST Wallet',0,0,{model:'agent'});save()}
-  agHist('Customer deposit',own?'This wallet (demo)':phone,amt,0,0,ref);agSave();return ''}
+  agHist('Customer deposit',phone,amt,0,0,ref);agSave();return ''}
 function agDoWithdraw(phone,amount,own,pin,confirmed){const amt=Number(amount);
   if(!ag.on)return 'Register as an agent first.';
+  if(own)return 'Wallet-linked agent withdrawals activate in Phase 4. Uncheck "this app\'s wallet" to test agent cash-out demo.';
   if(!Number.isInteger(amt)||amt<agMin()||amt>agMax())return 'Enter a whole amount from '+agM(agMin())+' to '+agM(agMax())+'.';
   const fee=agWdFee(amt);if(fee==null)return 'This amount is outside the withdrawal tariff.';
-  if(!own&&!C().phoneRe.test(String(phone).trim()))return 'Enter the customer phone number correctly.';
-  if(own&&!verifyPin(pin))return 'The customer PIN is incorrect.';
-  if(!own&&!confirmed)return 'The customer must confirm with their PIN on their own phone.';
+  if(!C().phoneRe.test(String(phone).trim()))return 'Enter the customer phone number correctly.';
+  if(!confirmed)return 'The customer must confirm with their PIN on their own phone.';
   if(ag.cash<amt)return 'Not enough cash on hand. Update your cash drawer.';
-  const comm=roundFee(fee*AG_SHARE),beast=roundFee(fee-comm),ref=agRef();
-  if(own){if(!deductSource('BEAST Wallet',roundFee(amt+fee)))return 'The customer wallet balance is too low (amount plus fee).';
-    addTx('Withdraw',amt,'-','Cash withdrawal at agent '+ag.p.agentNo,'BEAST Wallet','Agent '+ag.p.agentNo,fee,comm,{beastFee:beast,model:'agent'});save()}
+  const comm=roundFee(fee*AG_SHARE),ref=agRef();
   ag.cash=roundFee(ag.cash-amt);ag.float=roundFee(ag.float+amt);ag.comm=roundFee(ag.comm+comm);
-  agHist('Customer withdrawal',own?'This wallet (demo)':phone,amt,fee,comm,ref);agSave();return ''}
+  agHist('Customer withdrawal',phone,amt,fee,comm,ref);agSave();return ''}
 function agDoCash(v){const n=Number(v);if(!Number.isFinite(n)||n<0||n>1e9)return 'Enter the cash you hold.';ag.cash=roundFee(n);agSave();return ''}
-function agDoMove(){if(ag.comm<=0)return 'No commission to move yet.';const c=ag.comm;agCredit(c);addTx('Agent commission',c,'+','Agent commission moved to wallet','Agent '+ag.p.agentNo,'BEAST Wallet',0,0,{model:'agent'});ag.comm=0;save();agSave();return ''}
+function agDoMove(){return 'Moving agent commission into your database BEAST Wallet activates in Phase 4.'}
 
 /* ---- server link (only when the app is connected to BEAST-SERVER) ---- */
 async function agSendReq(r){try{const res=await fetch(BeastBridge.cfg.server+'/api/agent/float-request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:1,id:r.id,agentNo:ag.p.agentNo,storeNo:ag.p.storeNo,name:ag.p.outlet,cc:C().code,cur:C().cur,amount:Math.round(r.amount*100),sentRef:r.sentRef})});if(res.ok){r.sent=true;agSave()}}catch(e){}}
@@ -668,7 +1095,7 @@ function syncIdentity(){const w=data.sources.find(s=>s.name==='BEAST Wallet');if
 function setOpts(sel,list){const s=$(sel);if(!s)return;const keep=s.value;s.innerHTML=list.map(n=>'<option>'+n+'</option>').join('');if(list.includes(keep))s.value=keep}
 function fillSelects(){
   const c=C(),all=c.sources.map(x=>x[0]),wal='BEAST Wallet',others=all.filter(n=>n!==wal),hasW=all.includes(wal);
-  setOpts('#sourceType',all);['sendSource','bulkSource','lipaMethod'].forEach(id=>{setOpts('#'+id,hasW?[wal]:all);if(hasW)srcNote(id)});
+  setOpts('#sourceType',all);setOpts('#sendSource',[wal]);['bulkSource','lipaMethod'].forEach(id=>{setOpts('#'+id,hasW?[wal]:all);if(hasW)srcNote(id)});
   setOpts('#sendDest',all);setOpts('#bulkDest',others.length?others:all);
   setOpts('#withdrawSource',c.sources.filter(x=>x[1]!=='card').map(x=>x[0]));
   setOpts('#transferFrom',[...others,...(hasW?[wal]:[]),'Lipa Na']);
@@ -687,30 +1114,29 @@ function renderCountryDetails(code){
 const money0=(c,n)=>c.cur+' '+Number(n).toLocaleString('en-KE',{maximumFractionDigits:2});
 function applyCountryUI(){
   const c=C();
-  $('.brand small').textContent='MONEY TRANSFER · '+c.name.toUpperCase()+' PROTOTYPE';
-  $('#entryTag').textContent='MONEY TRANSFER · '+c.name.toUpperCase()+' PAYMENT PROTOTYPE';
+  $('.brand small').textContent='MONEY TRANSFER · '+c.name.toUpperCase();
+  $('#entryTag').textContent='MONEY TRANSFER · '+c.name.toUpperCase();
   $$('.cur').forEach(e=>e.textContent=c.cur);
   ['regCountry','loginCountry','settingsCountry'].forEach(id=>{const s=$('#'+id);if(!s.options.length)s.innerHTML=Object.values(COUNTRIES).map(x=>'<option value="'+x.code+'">'+x.flag+' '+x.name+' ('+x.cur+')</option>').join('');s.value=CC});
-  $('#regCountryInfo').textContent='Currency '+c.cur+' · calling code +'+c.call+' · '+c.stage+'. Choosing a country sets currency and payment options. It does not prove identity or residence.';
+  $('#regCountryInfo').textContent='Currency '+c.cur+' · calling code +'+c.call+' · '+c.stage+'.';
   $('#homeCountry').textContent=c.flag+' '+c.name+' · '+c.cur;
   const ph=c.phoneEx;
   ['regPhone','loginPhone','agentCustomerPhone','buyerPhone','bizPhone'].forEach(id=>{const e=$('#'+id);if(e)e.placeholder=ph+' or +'+c.call+ph.slice(1)});
   $('#recipient').placeholder=ph+' / +'+c.call+'… / BEAST-';
-  $('#bulkText').placeholder=ph+',500\n+'+c.call+ph.slice(1)+',250\nBEAST-017335,100';
+  $('#bulkText').placeholder=ph+',500\n+'+c.call+ph.slice(1)+',250\nBEAST-000001,100';
   $('#regIdLabel').textContent=c.idLabel;const ri=$('#regId');ri.placeholder=c.idEx;ri.maxLength=c.idMax;ri.inputMode=c.idNumeric?'numeric':'text';
-  $('#balId').placeholder='Registered '+c.idLabel;
+  const rih=$('#regIdHint');if(rih)rih.textContent='Format: '+c.idHint+' (example: '+c.idEx+')';
   fillSelects();renderProfile();renderSettings();renderStatements();renderCountryDetails(CC);
   bizRenderTypes();bizUpdatePlan();bizRenderRegistered();agRender();
   $('#bulkTotal').textContent='0 recipients · '+money(0)+' total';
   paintSend();paintBulk();paintWithdraw();paintLipa();paintBuyer();renderSavings();renderCard();
 }
 function switchCountry(code){
-  if(code===CC)return toast('Already using '+C().name+'.');
-  if(!confirm('Switch to '+COUNTRIES[code].name+'? Demo balances, payment sources and history are reset for the new country. Your name, ID and BEAST ID are kept.'))return;
-  const keep={name:data.name,phone:data.phone,id:data.id,beastId:data.beastId,pin:data.pin,password:data.password,registered:data.registered};
-  CC=code;data={...defaultData(),...keep};syncIdentity();save();applyCountryUI();notify('Country changed to '+C().name);toast('Country set to '+C().name+' ('+C().cur+'). Demo data reset for this country.');
+  if(code===CC)return toast('Already viewing '+C().name+'.');
+  if(authState.authenticated){renderCountryDetails(code);toast('Previewing '+COUNTRIES[code].name+' details. Your registered database wallet stays in '+C().name+'.');return}
+  CC=code;data=defaultData();applyCountryUI();toast('Country set to '+C().name+' ('+C().cur+').');
 }
-['regCountry','loginCountry'].forEach(id=>$('#'+id).addEventListener('change',e=>{const v=e.target.value;if(data.registered&&v!==CC){e.target.value=CC;return toast('This account uses '+C().name+'. Change country in Settings after login.')}CC=v;data=defaultData();applyCountryUI()}));
+['regCountry','loginCountry'].forEach(id=>$('#'+id).addEventListener('change',e=>{const v=e.target.value;if(authState.authenticated&&v!==CC){e.target.value=CC;return toast('Logout first to sign in under another country.')}CC=v;data=defaultData();applyCountryUI()}));
 $('#settingsCountry').addEventListener('change',e=>renderCountryDetails(e.target.value));
 $('#switchCountry').onclick=()=>switchCountry($('#settingsCountry').value);
 applyCountryUI();
@@ -718,10 +1144,10 @@ applyCountryUI();
 /* Travel: the embedded app gets the same country configuration */
 function travelMsg(){const c=C(),t=c.travel;return {type:'beast-country',country:{code:c.code,name:c.name,cur:c.cur,rate:c.rate,mm:c.mm,call:c.call,phoneRe:c.phoneRe.source,phoneEx:c.phoneEx,idRe:c.idRe.source,idLabel:c.idLabel,idHint:c.idHint,idEx:c.idEx,idMax:c.idMax,idNumeric:c.idNumeric,plateRe:t.plateRe,plateEx:t.plateEx,places:t.places,drivers:t.drivers,riders:t.riders}}}
 
-/* ===== Savings (BEAST→BEAST cashback), BEAST Card, Travel <-> BEAST Wallet bridge ===== */
-function renderSavings(){const can=(data.savings||0)>0&&data.savingsMonth!==monthKey();$('#savBal').textContent=money(data.savings||0);$('#savNote').textContent=data.savingsMonth===monthKey()?'You already withdrew this month. The next withdrawal opens next month.':(data.savings||0)>0?'Ready to move to your BEAST Wallet.':'Send BEAST Wallet to BEAST Wallet to start saving.';$('#savWithdraw').disabled=!can;const l=$('#savList');l.innerHTML='';data.transactions.filter(t=>t.saved>0).slice(0,10).forEach(t=>{const e=document.createElement('div');e.className='item';e.innerHTML='<span>🐾</span><div class="grow"><b></b><small></small></div><div class="amount positive"></div>';e.querySelector('b').textContent=t.type+' · '+money(t.amount);e.querySelector('small').textContent=t.date||'';e.querySelector('.amount').textContent='+ '+money(t.saved);l.append(e)});if(!l.children.length)l.innerHTML='<div class="hint">No savings yet.</div>'}
-$('#savWithdraw').onclick=()=>{if(!verifyPin($('#savPin').value))return toast('Incorrect demo PIN.');if((data.savings||0)<=0)return toast('No savings to withdraw.');if(data.savingsMonth===monthKey())return toast('One withdrawal per month. Try next month.');const amt=data.savings;data.savings=0;data.savingsMonth=monthKey();data.balance=roundFee(data.balance+amt);const w=data.sources.find(s=>s.name==='BEAST Wallet');if(w)w.balance=data.balance;addTx('Savings Withdrawal',amt,'+','BEAST savings moved to wallet','BEAST Savings',data.name,0,0,{model:'savings'});$('#savPin').value='';save();renderSavings();toast(money(amt)+' moved to your BEAST Wallet.')};
-$('#savDemoMonth').onclick=()=>{data.savingsMonth='';renderSavings();toast('Demo: a new month has started.')};
+/* ===== Savings (Phase 4), BEAST Card (Phase 4), Travel <-> BEAST Wallet bridge ===== */
+function renderSavings(){const l=$('#savList');$('#savBal').textContent=money(0);$('#savNote').textContent='BEAST Savings activates in Phase 4 alongside real wallet transfers.';$('#savWithdraw').disabled=true;l.innerHTML='<div class="hint">No savings yet.</div>'}
+$('#savWithdraw').onclick=()=>moneyRailBlocked('Savings withdrawal');
+$('#savDemoMonth').onclick=()=>toast('BEAST Savings activates in Phase 4.');
 
 function renderCard(){const cs=data.cards||[],cur=cs[0],p=cardPrice();$('#bcName').textContent=data.name;$('#bcFlag').textContent=C().flag;
  $('#bcNum').textContent='•••• •••• •••• '+(cur&&CARD_STEPS[cur.step]==='Active'?cur.last4:'••••');
@@ -730,24 +1156,20 @@ function renderCard(){const cs=data.cards||[],cur=cs[0],p=cardPrice();$('#bcName
  $('#cardPrice').textContent=money(p);$('#cardBuyBtn').textContent='Buy BEAST Card · '+money(p);
  if(cur){$('#cardSteps').innerHTML=CARD_STEPS.map((s,i)=>'<div class="cstep'+(i<=cur.step?' on':'')+'"><i></i><span>'+s+'</span></div>').join('');$('#cardInfo').textContent='Order '+cur.id+' · '+money(cur.price)+' · deliver to '+cur.town;
   $('#cardNext').classList.toggle('hide',cur.step>=3);$('#cardActivate').classList.toggle('hide',cur.step!==3);$('#cardFreeze').classList.toggle('hide',cur.step!==4);$('#cardFreeze').textContent=cur.frozen?'Unfreeze card':'Freeze card'}}
-$('#cardBuyBtn').onclick=()=>{const town=$('#cardTown').value.trim().replace(/[\u0000-\u001f]/g,' ').slice(0,80),p=cardPrice();if(town.length<3)return toast('Enter a delivery town or address.');if(!verifyPin($('#cardPin').value))return toast('Incorrect demo PIN.');if(!deductSource('BEAST Wallet',p))return toast('Your BEAST Wallet needs '+money(p)+'. Add money first.');const id='CARD-'+Math.floor(100000+Math.random()*899999);data.cards=[{id,step:0,price:p,town,frozen:false,last4:String(Math.floor(1000+Math.random()*9000))}];addTx('BEAST Card',p,'-','Physical BEAST Card order '+id,'BEAST Wallet','BEAST Card',0,0,{model:'card'});$('#cardPin').value='';save();renderCard();toast('Card ordered. Paid from your BEAST Wallet.')};
-$('#cardNext').onclick=()=>{const c=data.cards[0];if(c&&c.step<3){c.step++;save();renderCard()}};
-$('#cardActivate').onclick=()=>{const c=data.cards[0];if(c&&c.step===3){c.step=4;save();renderCard();toast('Card active (prototype).')}};
-$('#cardFreeze').onclick=()=>{const c=data.cards[0];if(c&&c.step===4){c.frozen=!c.frozen;save();renderCard();toast(c.frozen?'Card frozen.':'Card unfrozen.')}};
+$('#cardBuyBtn').onclick=()=>moneyRailBlocked('BEAST Card order');
+$('#cardNext').onclick=()=>{};
+$('#cardActivate').onclick=()=>{};
+$('#cardFreeze').onclick=()=>{};
 
 function sendWallet(){const f=$('#travelFrame');if(f&&f.contentWindow&&f.dataset.country)f.contentWindow.postMessage({type:'beast-wallet',balance:data.balance,user:{name:data.name,id:data.beastId}},'*')}
 window.addEventListener('message',e=>{const f=$('#travelFrame');if(!f||e.source!==f.contentWindow)return;const d=e.data;if(!d||typeof d!=='object')return;
  const reply=m=>f.contentWindow.postMessage(m,'*');
  if(d.type==='beast-travel-quote'){const amt=Number(d.amount);if(!Number.isFinite(amt)||amt<=0||amt>C().limit){reply({type:'beast-travel-paid',ok:false,reason:'Enter a valid fare.'});return}
   const q=quote('BEAST Wallet','BEAST Wallet',amt);reply({type:'beast-travel-quote-result',amount:amt,fee:q.fee,saved:q.savings,total:roundFee(amt+q.fee)})}
- else if(d.type==='beast-travel-pay'){const amt=Number(d.amount);const sub=d.kind==='subscription';if(!Number.isFinite(amt)||amt<=0||amt>C().limit){if(!sub)reply({type:'beast-travel-paid',ok:false,reason:'Enter a valid fare.'});sendWallet();return}
-  const label=String(d.label||'Travel').replace(/[\u0000-\u001f]/g,' ').slice(0,80);
-  if(!sub&&!verifyPin(d.pin)){toast('Incorrect PIN.');reply({type:'beast-travel-paid',ok:false,reason:'Incorrect PIN.'});sendWallet();return}
-  const q=sub?{fee:0,provider:0,beast:0,savings:0,model:'travel'}:quote('BEAST Wallet','BEAST Wallet',amt);const total=roundFee(amt+q.fee);
-  if(!deductSource('BEAST Wallet',total)){toast('Not enough in your BEAST Wallet.');if(!sub)reply({type:'beast-travel-paid',ok:false,reason:'Not enough in your BEAST Wallet.'});sendWallet();return}
-  if(q.savings)data.savings=roundFee((data.savings||0)+q.savings);
-  addTx(sub?'Travel Subscription':'Travel Ride',amt,'-',label,'BEAST Wallet',sub?'BEAST Travel':'Driver (via BEAST Travel)',q.fee,q.provider,{beastFee:q.beast,saved:q.savings,model:q.model});save();sendWallet();
-  if(!sub)reply({type:'beast-travel-paid',ok:true,fee:q.fee,total})}
+ else if(d.type==='beast-travel-pay'){
+  reply({type:'beast-travel-paid',ok:false,reason:'Live wallet fare payments activate in Phase 4.'});
+  sendWallet();
+ }
  else if(d.type==='beast-open'&&d.page==='receive')showPage('receive')});
 function loadTravel(){const f=$('#travelFrame');if(!f)return;if(f.dataset.country!==CC){f.dataset.country=CC;f.onload=()=>{f.contentWindow.postMessage(travelMsg(),'*');sendWallet()};f.srcdoc=TRAVEL_APP_HTML}}
 
@@ -783,7 +1205,38 @@ document.querySelectorAll('[data-tech]').forEach(btn=>btn.addEventListener('clic
  box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }));
 
+async function bootCustomerApp(){
+  scrubLegacyDemoStorage();
+  try{
+    if(window.BEAST_API&&BEAST_API.auth){
+      const cRes=await BEAST_API.auth.countries().catch(()=>null);
+      if(cRes&&Array.isArray(cRes.countries)&&cRes.countries.length){
+        activeCountryCodes=new Set(cRes.countries.map(x=>x.country_code).filter(code=>Boolean(COUNTRIES[code])));
+        if(activeCountryCodes.size&&!activeCountryCodes.has(CC)){
+          CC=[...activeCountryCodes][0];
+          data=defaultData();
+          applyCountryUI();
+        }
+        ['regCountry','loginCountry'].forEach(id=>{
+          const sel=$('#'+id);
+          if(sel&&activeCountryCodes.size){
+            sel.innerHTML=[...activeCountryCodes].map(code=>{const x=COUNTRIES[code];return '<option value="'+x.code+'">'+x.flag+' '+x.name+' ('+x.cur+')</option>'}).join('');
+            if(activeCountryCodes.has(CC))sel.value=CC;
+          }
+        });
+      }
+      const me=await BEAST_API.auth.me();
+      applyAuthenticatedSession(me);
+      await loadWalletOverview();
+      hideEntry();
+      return;
+    }
+  }catch(err){
+    clearAuthenticatedSession();
+  }
+  showEntry('register');
+}
+bootCustomerApp();
 </script>
-<script src="/shared/beast-api.js"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/customer/sw.js').catch(console.error));}</script>
 </body></html>
