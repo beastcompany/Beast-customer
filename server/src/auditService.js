@@ -81,145 +81,88 @@ export async function writeAuditLog(
   }
 ) {
   const safeDetails = redactDetails(details || {});
-  const detailsJson = JSON.stringify(safeDetails);
-  const safeReason = reason ? String(reason).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 400) : null;
-  const safeTargetRef = targetRef ? String(targetRef).slice(0, 120) : (entityId ? String(entityId).slice(0, 120) : null);
+  const safeReason = reason
+    ? String(reason).replace(/[\x00-\x1f]/g, ' ').trim().slice(0, 400)
+    : null;
+  const safeTargetRef = targetRef
+    ? String(targetRef).slice(0, 120)
+    : (entityId ? String(entityId).slice(0, 120) : null);
 
-  await dbClient.query('SELECT pg_advisory_xact_lock($1)', [AUDIT_LOCK_KEY]);
-
-  const prevRes = await dbClient.query(`
-    SELECT entry_hash
-    FROM audit_logs
-    WHERE entry_hash IS NOT NULL
-    ORDER BY chain_seq DESC NULLS LAST, created_at DESC
-    LIMIT 1
-  `);
-  const prevHash = prevRes.rowCount ? prevRes.rows[0].entry_hash : GENESIS_HASH;
-
-  const seqRes = await dbClient.query(`SELECT nextval('public.audit_chain_seq') AS seq`);
-  const chainSeq = Number(seqRes.rows[0].seq);
-
-  const entryHash = computeAuditEntryHash({
-    chainSeq,
-    prevHash,
-    actorUserId,
-    actorAdminId,
-    actorRole,
-    action,
-    entityType,
-    entityId,
-    targetType: targetType || entityType,
-    targetRef: safeTargetRef,
-    reason: safeReason,
-    outcome,
-    approvalRequestId,
-    detailsJson
-  });
-
-  await dbClient.query(
+  // The database trigger owns sequence allocation and hash generation.
+  // Return the exact values written by PostgreSQL, not locally calculated hashes.
+  const result = await dbClient.query(
     `
-    INSERT INTO audit_logs (
-      actor_user_id,
-      actor_admin_id,
-      actor_role,
-      action,
-      entity_type,
-      entity_id,
-      target_type,
-      target_ref,
-      reason,
-      outcome,
-      approval_request_id,
-      details,
-      chain_seq,
-      prev_hash,
-      entry_hash
-    )
-    VALUES (
-      $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12::jsonb, $13, $14, $15
-    )
+      INSERT INTO audit_logs (
+        actor_user_id,
+        actor_admin_id,
+        actor_role,
+        action,
+        entity_type,
+        entity_id,
+        target_type,
+        target_ref,
+        reason,
+        outcome,
+        approval_request_id,
+        details
+      )
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12::jsonb)
+      RETURNING chain_seq, prev_hash, entry_hash
     `,
     [
       actorUserId,
       actorAdminId,
       actorRole,
-      String(action).slice(0, 100),
-      entityType ? String(entityType).slice(0, 80) : null,
+      String(action || ''),
+      entityType,
       entityId,
-      targetType ? String(targetType).slice(0, 50) : (entityType ? String(entityType).slice(0, 50) : null),
+      targetType,
       safeTargetRef,
       safeReason,
-      String(outcome || 'ok').slice(0, 20),
+      String(outcome || 'ok'),
       approvalRequestId,
-      detailsJson,
-      chainSeq,
-      prevHash,
-      entryHash
+      JSON.stringify(safeDetails)
     ]
   );
 
-  return { chainSeq, prevHash, entryHash };
-}
-
-export async function verifyAuditChain(dbClient, limit = 1000) {
-  const safeLimit = Math.max(1, Math.min(5000, Number(limit) || 1000));
-  const res = await dbClient.query(
-    `
-    SELECT id, actor_user_id, actor_admin_id, actor_role, action, entity_type, entity_id,
-           target_type, target_ref, reason, outcome, approval_request_id, details,
-           chain_seq, prev_hash, entry_hash, created_at
-    FROM audit_logs
-    WHERE chain_seq IS NOT NULL AND entry_hash IS NOT NULL
-    ORDER BY chain_seq ASC
-    LIMIT $1
-    `,
-    [safeLimit]
-  );
-
-  let expectedPrev = GENESIS_HASH;
-  let checked = 0;
-
-  for (const row of res.rows) {
-    if (row.prev_hash !== expectedPrev) {
-      return {
-        valid: false,
-        checked,
-        brokenSeq: Number(row.chain_seq),
-        reason: 'prev_hash link mismatch'
-      };
-    }
-    const recomputed = computeAuditEntryHash({
-      chainSeq: row.chain_seq,
-      prevHash: row.prev_hash,
-      actorUserId: row.actor_user_id,
-      actorAdminId: row.actor_admin_id,
-      actorRole: row.actor_role,
-      action: row.action,
-      entityType: row.entity_type,
-      entityId: row.entity_id,
-      targetType: row.target_type,
-      targetRef: row.target_ref,
-      reason: row.reason,
-      outcome: row.outcome,
-      approvalRequestId: row.approval_request_id,
-      detailsJson: JSON.stringify(row.details || {})
-    });
-    if (recomputed !== row.entry_hash) {
-      return {
-        valid: false,
-        checked,
-        brokenSeq: Number(row.chain_seq),
-        reason: 'entry_hash digest mismatch'
-      };
-    }
-    expectedPrev = row.entry_hash;
-    checked += 1;
+  const row = result.rows[0];
+  if (!row) {
+    throw new Error('Audit log insert did not return its database-generated chain values.');
   }
 
   return {
-    valid: true,
-    checked,
-    headHash: expectedPrev
+    chainSeq: Number(row.chain_seq),
+    prevHash: row.prev_hash,
+    entryHash: row.entry_hash
+  };
+}
+
+export async function verifyAuditChain(dbClient, _limit = 2000) {
+  // PostgreSQL verifies the complete immutable chain. The legacy limit argument
+  // is accepted for API compatibility but is intentionally not used to truncate verification.
+  const result = await dbClient.query(`
+    SELECT
+      public.verify_audit_log_chain() AS valid,
+      COUNT(*)::int AS checked,
+      (
+        SELECT entry_hash
+        FROM audit_logs
+        WHERE chain_seq IS NOT NULL
+        ORDER BY chain_seq DESC
+        LIMIT 1
+      ) AS "headHash"
+    FROM audit_logs
+  `);
+
+  const row = result.rows[0] || {};
+  const valid = row.valid === true;
+
+  return {
+    valid,
+    checked: Number(row.checked || 0),
+    headHash: row.headHash || null,
+    brokenSeq: null,
+    reason: valid ? null : 'Database audit-chain verification failed'
   };
 }
 
